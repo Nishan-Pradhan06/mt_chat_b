@@ -1,0 +1,99 @@
+{
+  "location": {
+    "current": "Belbari 11, Laxmimarga, Morang, Koshi Province, Nepal.",
+    "municipality": "Belbari Municipality",
+    "district": "Morang District",
+    "province": "Koshi Province, Nepal"
+  },
+  "mayors": {
+    "biratnagar": "Nagesh Koirala is the Mayor of Biratnagar Metropolitan City.",
+    "belbari": "Dil Prasad Rai is the Mayor of Belbari Municipality.",
+    "sundar haraicha": "Kedar Prasad Guragain is the Mayor of Sundar Haraicha Municipality.",
+    "urlabari": "Ganga Prasad Kharel is the Mayor of Urlabari Municipality.",
+    "pathari": "Mohan Prasad Tumbapo is the Mayor of Pathari Sanischare Municipality.",
+    "letang": "Bhupendra Kumar Lawoti is the Mayor of Letang Municipality.",
+    "rangeli": "Dilip Kumar Agrawal is the Mayor of Rangeli Municipality.",
+    "ratuwamai": "Nageswar Prasad Singh Gangai is the Mayor of Ratuwamai Municipality.",
+    "sunawarshi": "Shyam Prasad Rajbanshi is the Mayor of Sunawarshi Municipality."
+  },
+  "ward_chiefs": {
+    "1": "Mani Bahadur Pulami Magar is the Ward Chief of Belbari Ward 1.",
+    "2": "Krishna Bahadur Gurung is the Ward Chief of Belbari Ward 2.",
+    "3": "Yogendra Prasad Subedi is the Ward Chief of Belbari Ward 3.",
+    "4": "Chandra Bahadur Limbu is the Ward Chief of Belbari Ward 4.",
+    "5": "Dilli Bahadur Katuwal is the Ward Chief of Belbari Ward 5.",
+    "6": "Tek Bahadur Rai is the Ward Chief of Belbari Ward 6.",
+    "7": "Sunita Chaudhary is the Ward Chief of Belbari Ward 7.",
+    "8": "Dhanapati Gautam is the Ward Chief of Belbari Ward 8.",
+    "9": "Saligram Basnet is the Ward Chief of Belbari Ward 9.",
+    "10": "Ganga Bahadur Yakha is the Ward Chief of Belbari Ward 10.",
+    "11": "Bikram Rai is the Ward Chief of Belbari Ward 11."
+  },
+  "entries": [
+    {
+      "id": "belbari_overview",
+      "tags": ["belbari", "about belbari", "tell me about belbari", "municipality", "history", "where is belbari"],
+      "answer": "Belbari is a municipality in Morang District, Koshi Province, eastern Nepal. It lies along the Mahendra Highway between Biratchowk and Kanepokhari, bordered to the north and east by the Charkose Jhadi forest. It has 11 wards."
+    },
+    {
+      "id": "belbari_11",
+      "tags": ["belbari 11", "ward 11", "laxmimarga", "laxmi marga", "dangihat", "our ward", "my place"],
+      "answer": "Belbari Ward 11 is located in the Laxmimarga and Dangihat area of Belbari Municipality, Morang. The Ward 11 Chief is Bikram Rai. The Ward 11 office email is ward11@belbarimun.gov.np and contact number is 9852055523."
+    },
+    {
+      "id": "municipality_contact",
+      "tags": ["office", "municipality office", "phone", "contact", "number", "helpline", "nagarpalika"],
+      "answer": "The Belbari Municipality office contact number is 021-434259, and the Ward 11 office contact number is 9852055523."
+    },
+    {
+      "id": "wards_list",
+      "tags": ["wards", "how many wards", "all wards", "ward list"],
+      "answer": "Belbari Municipality has 11 wards: Ward 1 Belbari main market, Ward 2 Ramite area, Ward 3 Belbari Multiple Campus area, Ward 4 Budhabare and Betana, Ward 5 Kaseni, Ward 6 Sombare, Ward 7 Bahuni, Ward 8 Dangihat bazaar, Ward 9 Dangihat, Ward 10 Bhaunne, and Ward 11 Laxmimarga."
+    },
+    {
+      "id": "highway",
+      "tags": ["highway", "road", "mahendra", "east west", "transport", "bus", "travel"],
+      "answer": "The Mahendra Highway, also known as the East-West Highway or NH01, runs directly through Belbari, connecting it west to Biratchowk, Itahari, and Biratnagar, and east to Kanepokhari, Pathari, and Damak."
+    },
+    {
+      "id": "betana_wetland",
+      "tags": ["betana", "simsar", "wetland", "lake", "pond", "tourism", "famous", "visit", "park", "boating", "birds"],
+      "answer": "Betana Wetland, locally called Betana Simsar, is the most famous eco-tourism spot in Belbari, located right beside the Mahendra Highway in Ward 4. It features a large pond, boating, walking trails, a wildlife rescue area, and migratory birds."
+    },
+    {
+      "id": "charkose_jhadi",
+      "tags": ["forest", "jungle", "charkose", "jhadi", "nature", "trees"],
+      "answer": "Charkose Jhadi, one of Nepal's largest tropical hardwood forest belts, borders the northern and eastern parts of Belbari Municipality."
+    },
+    {
+      "id": "other_parks",
+      "tags": ["srijana park", "bhaunne", "amana", "sisouli", "ramite", "picnic"],
+      "answer": "Besides Betana Wetland, Belbari has Srijana Park in Bhaunne Ward 10, Amana Sisouli Park, and the Ramite tourism area."
+    },
+    {
+      "id": "schools_belbari11",
+      "tags": ["school", "schools", "laxmi", "gyanodaya", "college", "campus", "study", "education"],
+      "answer": "Notable educational institutions in Belbari 11 include Shree Laxmi Secondary School in Dangihat Laxmimarga and Morang Gyanodaya Secondary English School. For higher education, Belbari Multiple Campus is located in Ward 3."
+    },
+    {
+      "id": "teacher_principal",
+      "tags": ["principal", "headmaster", "head sir", "school head"],
+      "answer": "Our Principal leads the school and guides all students and teachers."
+    },
+    {
+      "id": "teacher_science_math",
+      "tags": ["rabin", "science", "math", "optional math", "mathematics"],
+      "answer": "Rabin Sir teaches Science and Optional Mathematics."
+    },
+    {
+      "id": "teacher_yubaraj",
+      "tags": ["yubaraj", "bhetwal", "yubaraj sir"],
+      "answer": "Yubaraj Bhetwal Sir is one of our dedicated teachers."
+    },
+    {
+      "id": "teacher_english",
+      "tags": ["english", "english teacher", "grammar"],
+      "answer": "Our English teacher helps us with grammar, reading, and writing."
+    }
+  ]
+}
