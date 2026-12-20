@@ -1,0 +1,8 @@
+numpy
+sounddevice
+SpeechRecognition
+gTTS
+miniaudio
+
+# Optional: uncomment the line below if connecting an Arduino Uno over USB serial
+# pyserial
