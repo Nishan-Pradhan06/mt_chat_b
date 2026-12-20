@@ -62,7 +62,7 @@
   * **Community (Public) Schools:** 31–32
   * **Institutional (Private/Boarding) Schools:** 34–35
 * **Major Schools in Belbari-11 (Laxmimarga) & Nearby:**
-  * **Mount Everest English Secondary Boarding School** — Laxmimarga, Belbari-11 (near Laxmimarga Stadium), est. 2056 B.S. Principal: **Jagat Bahadur Basnet**, Vice Principal: **Nabir Kumar Rai**. Teachers include **Rabin Sir** (Science & Optional Math), **Yubaraj Bhetwal Sir**, and English faculty. Built-by students: **Tez Raj Pandey** & **Krishang Rai** (Grade 8).
+  * **Mount Everest English Secondary Boarding School** — Laxmimarga, Belbari-11 (near Laxmimarga Stadium), est. 2056 B.S. Principal: **Jagat Bahadur Basnet**, Vice Principal: **Nabir Kumar Rai**. Teachers include **Rabin Sir** (Science & Optional Math), **Yubaraj Bhetwal Sir**, and English faculty. Built by students from Classes 8, 10, and 4.
   * **Shree Laxmi Secondary School** — Dangihat, Laxmimarga, Belbari-11 (Public, est. 2033 B.S.).
   * **Morang Gyanodaya Secondary English School** — Belbari-11.
   * **Belbari Multiple Campus** — Ward 3 (Higher education).
@@ -102,7 +102,10 @@
 ---
 
 ## 7. Chatbot Creators & Teachers
-* **Built By:** **Tez Raj Pandey** (तेज राज पाण्डे) and **Krishang Rai** (कृषाङ राई), Grade 8 students at **Mount Everest English Boarding School**, Belbari-11, Laxmimarga.
+* **Built By (Mount Everest English Boarding School, Belbari-11, Laxmimarga):**
+  * **Class 8:** Tez Raj Pandey (तेज राज पाण्डे), Krishang Rai (कृषाङ राई), Aasish Magar (आशिष मगर)
+  * **Class 10:** Nikesh Pradhan (निकेश प्रधान), Pratik Ghimire (प्रतीक घिमिरे), Utsav Rai (उत्सव राई)
+  * **Class 4:** Ishan Baraili (ईशान बराइली)
 * **Teachers:**
   * **Principal:** Leads the school and guides all students and teachers. 
   * **Rabin Sir:** Science & Optional Mathematics.

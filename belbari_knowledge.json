@@ -239,13 +239,15 @@
     },
     {
       "id": "chatbot_creators",
-      "priority": 2,
+      "priority": 3,
       "tags": [
-        "who made you", "creator", "built by", "developer", "student", "tez raj", "pandey", "krishang", "grade 8",
-        "कसले बनायो", "बनाउने", "निर्माता", "तेज राज", "पाण्डे", "कृषाङ", "कक्षा ८", "विद्यार्थी"
+        "who made you", "who built", "who build", "voice assistant", "creator", "built by", "developer", "student",
+        "tez raj", "pandey", "krishang", "aasish", "nikesh", "pratik", "utsav", "ishan",
+        "तिमीलाई कसले बनाको", "कसले बनाको", "कसले बनायो", "बनाउने", "निर्माता", "आवाज सहायक",
+        "तेज राज", "पाण्डे", "कृषाङ", "आशिष", "निकेश", "प्रतीक", "उत्सव", "ईशान", "विद्यार्थी"
       ],
-      "answer": "This chatbot was built by Tez Raj Pandey and Krishang Rai, Grade 8 students of Mount Everest English Boarding School, Belbari 11, Laxmimarga.",
-      "answer_ne": "यो च्याटबोट बेलबारी ११ लक्ष्मीमार्गस्थित माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलको कक्षा ८ मा अध्ययनरत विद्यार्थी तेज राज पाण्डे र कृषाङ राईले बनाएका हुन्।"
+      "answer": "I was built by the students studying at Mount Everest English Boarding School: Tez Raj Pandey, Krishang Rai, and Aasish Magar from Class 8; Nikesh Pradhan, Pratik Ghimire, and Utsav Rai from Class 10; and Ishan Baraili from Class 4.",
+      "answer_ne": "मलाई यसै विद्यालय माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलमा अध्ययन गर्ने विद्यार्थीहरूले बनाएका हुन्: कक्षा ८ बाट तेज राज पाण्डे, कृषाङ राई र आशिष मगर; कक्षा १० बाट निकेश प्रधान, प्रतीक घिमिरे र उत्सव राई; र कक्षा ४ बाट ईशान बराइली।"
     },
     {
       "id": "mount_everest_school",
@@ -254,8 +256,8 @@
         "mount everest", "mt everest", "everest boarding", "everest school", "about mount everest",
         "माउन्ट एभरेस्ट", "एभरेस्ट स्कुल", "बोर्डिङ स्कुल", "विद्यालय बारे"
       ],
-      "answer": "Mount Everest English Secondary Boarding School is a private school located in Laxmimarga, Belbari 11, Morang, near Laxmimarga Stadium. Established in 2056 BS, its Principal is Jagat Bahadur Basnet and Vice Principal is Nabir Kumar Rai. Dedicated teachers include Rabin Sir (Science and Optional Math), Yubaraj Bhetwal Sir, and our English teacher. This voice chatbot was built by its Grade 8 students, Tez Raj Pandey and Krishang Rai.",
-      "answer_ne": "माउन्ट एभरेस्ट इङ्लिस सेकेन्डरी बोर्डिङ स्कुल बेलबारी ११ लक्ष्मीमार्गमा, लक्ष्मीमार्ग रंगशाला नजिकै अवस्थित एक निजी विद्यालय हो। वि.सं. २०५६ मा स्थापित यस विद्यालयका प्रधानाध्यापक जगत बहादुर बस्नेत र सहायक प्रधानाध्यापक नबीर कुमार राई हुनुहुन्छ। यहाँ रविन सर (विज्ञान र ऐच्छिक गणित), युवराज भेटवाल सर र अंग्रेजी शिक्षकजस्ता समर्पित शिक्षकहरू हुनुहुन्छ। यो आवाज च्याटबोट यसै विद्यालयको कक्षा ८ का विद्यार्थी तेज राज पाण्डे र कृषाङ राईले बनाएका हुन्।"
+      "answer": "Mount Everest English Secondary Boarding School is a private school located in Laxmimarga, Belbari 11, Morang, near Laxmimarga Stadium. Established in 2056 BS, its Principal is Jagat Bahadur Basnet and Vice Principal is Nabir Kumar Rai. Dedicated teachers include Rabin Sir (Science and Optional Math), Yubaraj Bhetwal Sir, and our English teacher. This voice assistant was built by its students from Classes 8, 10, and 4.",
+      "answer_ne": "माउन्ट एभरेस्ट इङ्लिस सेकेन्डरी बोर्डिङ स्कुल बेलबारी ११ लक्ष्मीमार्गमा, लक्ष्मीमार्ग रंगशाला नजिकै अवस्थित एक निजी विद्यालय हो। वि.सं. २०५६ मा स्थापित यस विद्यालयका प्रधानाध्यापक जगत बहादुर बस्नेत र सहायक प्रधानाध्यापक नबीर कुमार राई हुनुहुन्छ। यहाँ रविन सर (विज्ञान र ऐच्छिक गणित), युवराज भेटवाल सर र अंग्रेजी शिक्षकजस्ता समर्पित शिक्षकहरू हुनुहुन्छ। यो आवाज सहायक यसै विद्यालयका कक्षा ८, १० र ४ का विद्यार्थीहरूले बनाएका हुन्।"
     },
     {
       "id": "belbari_total_schools",
