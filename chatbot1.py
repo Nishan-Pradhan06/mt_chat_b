@@ -11,6 +11,7 @@ from pathlib import Path
 from gtts import gTTS
 import miniaudio
 import numpy as np
+import requests
 import sounddevice as sd
 import speech_recognition as sr
 
@@ -18,8 +19,29 @@ import speech_recognition as sr
 # 1. SETTINGS (Edit these anytime in VS Code!)
 # ==========================================================
 LANGUAGE = "ne"                # "ne" for Nepali, "en" for English
-
 KNOWLEDGE_FILE = Path(__file__).with_name("belbari_knowledge.json")
+ENV_FILE = Path(__file__).with_name(".env")
+
+
+def _load_env_file(path):
+    """Load simple KEY=VALUE pairs from .env into os.environ if not already set."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+
+_load_env_file(ENV_FILE)
+
+# ElevenLabs TTS (used for Nepali if both API key and Voice ID are set; otherwise falls back to gTTS)
+ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
+ELEVENLABS_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "")
+ELEVENLABS_MODEL = "eleven_v3"
+
 TEXT_MODE = False              # Set True to type questions in terminal instead of using mic
 SILENCE_THRESHOLD = 150        # Skip Google API if mic audio RMS is below this
 OUTPUT_DEVICE_NAME = "TS-012"  # Bluetooth speaker name (or None for Windows default)
@@ -189,6 +211,24 @@ def _find_output_device(name_hint):
 OUTPUT_DEVICE_ID = _find_output_device(OUTPUT_DEVICE_NAME)
 
 
+def _elevenlabs_to_mp3(text, mp3_path):
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}"
+    headers = {
+        "xi-api-key": ELEVENLABS_API_KEY,
+        "Content-Type": "application/json",
+        "Accept": "audio/mpeg",
+    }
+    payload = {
+        "text": text,
+        "model_id": ELEVENLABS_MODEL,
+        "language_code": "ne",
+        "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
+    }
+    resp = requests.post(url, json=payload, headers=headers, timeout=20)
+    resp.raise_for_status()
+    Path(mp3_path).write_bytes(resp.content)
+
+
 def _gtts_to_mp3(text, mp3_path):
     gTTS(text=text, lang="ne").save(mp3_path)
 
@@ -236,7 +276,19 @@ def speak(text):
         if LANGUAGE == "ne":
             with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
                 tmp_path = tmp.name
-            _gtts_to_mp3(text, tmp_path)
+            use_eleven = (
+                bool(ELEVENLABS_API_KEY)
+                and bool(ELEVENLABS_VOICE_ID)
+                and ELEVENLABS_VOICE_ID != "PASTE_KAANCHI_VOICE_ID_HERE"
+            )
+            if use_eleven:
+                try:
+                    _elevenlabs_to_mp3(text, tmp_path)
+                except Exception as exc:
+                    print(f"ElevenLabs fallback to gTTS ({exc})")
+                    _gtts_to_mp3(text, tmp_path)
+            else:
+                _gtts_to_mp3(text, tmp_path)
             _play_mp3(tmp_path)
         else:
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
