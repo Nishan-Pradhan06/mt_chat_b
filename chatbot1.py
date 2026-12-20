@@ -8,6 +8,8 @@ import tempfile
 import wave
 from pathlib import Path
 
+from gtts import gTTS
+import miniaudio
 import numpy as np
 import sounddevice as sd
 import speech_recognition as sr
@@ -15,11 +17,13 @@ import speech_recognition as sr
 # ==========================================================
 # 1. SETTINGS (Edit these anytime in VS Code!)
 # ==========================================================
+LANGUAGE = "ne"                # "ne" for Nepali, "en" for English
+
 KNOWLEDGE_FILE = Path(__file__).with_name("belbari_knowledge.json")
-TEXT_MODE = False          # Set True to type questions in terminal instead of using mic
-SILENCE_THRESHOLD = 150    # Skip Google API if mic audio RMS is below this (saves latency)
+TEXT_MODE = False              # Set True to type questions in terminal instead of using mic
+SILENCE_THRESHOLD = 150        # Skip Google API if mic audio RMS is below this
 OUTPUT_DEVICE_NAME = "TS-012"  # Bluetooth speaker name (or None for Windows default)
-SPEECH_RATE = 0            # Windows TTS speed (-10 slow to 10 fast, 0 is normal)
+SPEECH_RATE = 0                # English Windows TTS speed (-10 to 10)
 
 # Optional Arduino USB Serial Port (e.g., "COM3"). Leave as None if not using serial LEDs/servo.
 ARDUINO_PORT = None
@@ -29,15 +33,18 @@ STOPWORDS = {
     "a", "an", "and", "are", "about", "can", "do", "for", "how", "i",
     "in", "is", "it", "me", "my", "of", "on", "please", "tell", "the",
     "to", "what", "where", "which", "who", "you", "your",
+    "को", "हो", "के", "छ", "छन्", "कहाँ", "कति", "भन", "भन्नुहोस्", "बारे", "मा", "र", "मलाई",
 }
+
+NEPALI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 
 
 # ==========================================================
 # 2. KNOWLEDGE BASE INDEXER (Single Source: belbari_knowledge.json)
 # ==========================================================
 def _tokenize(text):
-    """Extract lowercase alphanumeric tokens excluding common stopwords."""
-    tokens = set(re.findall(r"[a-z0-9]+", text.lower()))
+    """Extract lowercase Unicode tokens (supports both Nepali Devanagari & English)."""
+    tokens = set(re.findall(r"[^\W_]+", text.lower()))
     filtered = tokens - STOPWORDS
     return filtered or tokens
 
@@ -47,7 +54,7 @@ class KnowledgeBase:
 
     def __init__(self, path):
         self.path = Path(path)
-        self.location = "Belbari 11, Laxmimarga, Morang, Koshi Province, Nepal."
+        self.location = {}
         self.mayors = {}
         self.ward_chiefs = {}
         self.index = []
@@ -65,25 +72,28 @@ class KnowledgeBase:
             print(f"Warning: Could not parse {self.path.name}: {exc}")
             return False
 
-        self.location = data.get("location", {}).get("current", self.location)
-        self.mayors = {k.lower(): v for k, v in data.get("mayors", {}).items()}
+        self.location = data.get("location", {})
+        self.mayors = data.get("mayors", {})
         self.ward_chiefs = {str(k): v for k, v in data.get("ward_chiefs", {}).items()}
 
         self.index = []
         for entry in data.get("entries", []):
-            answer = entry.get("answer", "").strip()
+            answer = entry.get("answer_ne" if LANGUAGE == "ne" else "answer", "").strip()
+            if not answer:
+                answer = entry.get("answer", "").strip()
             if not answer:
                 continue
+            priority = entry.get("priority", 2)
             tags = [
                 (tag.lower().strip(), _tokenize(tag))
                 for tag in entry.get("tags", [])
                 if tag.strip()
             ]
-            self.index.append((tags, _tokenize(answer), answer))
+            self.index.append((priority, tags, answer))
         return True
 
     def search(self, query):
-        """Return best matching answer from indexed entries, or None."""
+        """Return best matching answer using specificity priority + Nepali/English tag matching."""
         query_clean = query.lower().strip()
         query_tokens = _tokenize(query_clean)
         if not query_tokens:
@@ -92,26 +102,36 @@ class KnowledgeBase:
         best_score = 0.0
         best_answer = None
 
-        for tags, ans_tokens, answer in self.index:
-            entry_score = 0.0
+        for priority, tags, answer in self.index:
+            exact_hits = 0
+            best_tag_score = 0.0
 
             for tag_lower, tag_tokens in tags:
                 if tag_lower in query_clean:
-                    entry_score = max(entry_score, 0.78 + min(len(tag_lower) / 45.0, 0.22))
+                    exact_hits += 1
+                    best_tag_score = max(best_tag_score, 1.0 + min(len(tag_lower) / 40.0, 0.25))
                 elif tag_tokens:
-                    overlap = len(query_tokens & tag_tokens) / len(tag_tokens)
-                    fuzzy = difflib.SequenceMatcher(None, query_clean, tag_lower).ratio()
-                    entry_score = max(entry_score, overlap * 0.72 + fuzzy * 0.28)
+                    # Prefix/substring check handles Nepali suffixes (e.g., बेतनाको -> बेतना)
+                    matched = sum(
+                        1 for t in tag_tokens
+                        if any(t in q or q in t for q in query_tokens if len(q) >= 3 and len(t) >= 3)
+                    )
+                    overlap = matched / len(tag_tokens)
+                    if overlap >= 0.6:
+                        best_tag_score = max(best_tag_score, 0.72 + overlap * 0.25)
+                    else:
+                        fuzzy = difflib.SequenceMatcher(None, query_clean, tag_lower).ratio()
+                        if fuzzy >= 0.80:
+                            best_tag_score = max(best_tag_score, fuzzy * 0.90)
 
-            if ans_tokens:
-                ans_overlap = len(query_tokens & ans_tokens) / len(query_tokens)
-                entry_score = max(entry_score, ans_overlap * 0.60)
+            if best_tag_score >= 0.72:
+                # Priority ensures specific entries (priority=3) beat general lists (priority=1)
+                total_score = best_tag_score + (priority * 0.20) + min(exact_hits * 0.06, 0.18)
+                if total_score > best_score:
+                    best_score = total_score
+                    best_answer = answer
 
-            if entry_score > best_score:
-                best_score = entry_score
-                best_answer = answer
-
-        return best_answer if best_score >= 0.45 else None
+        return best_answer if best_score >= 0.75 else None
 
 
 # ==========================================================
@@ -169,8 +189,20 @@ def _find_output_device(name_hint):
 OUTPUT_DEVICE_ID = _find_output_device(OUTPUT_DEVICE_NAME)
 
 
-def _synthesize_to_wav(text, wav_path):
-    """Use built-in Windows SpeechSynthesizer to render text to a WAV file."""
+def _gtts_to_mp3(text, mp3_path):
+    gTTS(text=text, lang="ne").save(mp3_path)
+
+
+def _play_mp3(mp3_path):
+    decoded = miniaudio.decode_file(mp3_path, output_format=miniaudio.SampleFormat.SIGNED16)
+    audio = np.frombuffer(decoded.samples, dtype=np.int16)
+    if decoded.nchannels > 1:
+        audio = audio.reshape(-1, decoded.nchannels)
+    sd.play(audio, decoded.sample_rate, device=OUTPUT_DEVICE_ID)
+    sd.wait()
+
+
+def _win_tts_to_wav(text, wav_path):
     ps_script = (
         "Add-Type -AssemblyName System.Speech; "
         "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
@@ -186,28 +218,37 @@ def _synthesize_to_wav(text, wav_path):
     subprocess.run(["powershell", "-NoProfile", "-Command", ps_script], env=env, check=True)
 
 
+def _play_wav(wav_path):
+    with wave.open(wav_path, "rb") as wf:
+        frames = wf.readframes(wf.getnframes())
+        audio = np.frombuffer(frames, dtype=np.int16)
+        if wf.getnchannels() > 1:
+            audio = audio.reshape(-1, wf.getnchannels())
+        sd.play(audio, wf.getframerate(), device=OUTPUT_DEVICE_ID)
+        sd.wait()
+
+
 def speak(text):
     print(f"Chatbot: {text}")
     arduino.send("SPEAK")
-    wav_path = None
+    tmp_path = None
     try:
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-            wav_path = tmp.name
-        _synthesize_to_wav(text, wav_path)
-        with wave.open(wav_path, "rb") as wf:
-            frames = wf.readframes(wf.getnframes())
-            audio = np.frombuffer(frames, dtype=np.int16)
-            channels = wf.getnchannels()
-            if channels > 1:
-                audio = audio.reshape(-1, channels)
-            sd.play(audio, wf.getframerate(), device=OUTPUT_DEVICE_ID)
-            sd.wait()
+        if LANGUAGE == "ne":
+            with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
+                tmp_path = tmp.name
+            _gtts_to_mp3(text, tmp_path)
+            _play_mp3(tmp_path)
+        else:
+            with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+                tmp_path = tmp.name
+            _win_tts_to_wav(text, tmp_path)
+            _play_wav(tmp_path)
     except Exception as exc:
         print(f"Speaker error: {exc}")
     finally:
-        if wav_path and os.path.exists(wav_path):
+        if tmp_path and os.path.exists(tmp_path):
             try:
-                os.remove(wav_path)
+                os.remove(tmp_path)
             except OSError:
                 pass
         arduino.send("IDLE")
@@ -217,7 +258,7 @@ def listen(duration=4, fs=16000):
     if TEXT_MODE:
         return input("\nYou (type): ").strip().lower()
 
-    print("\nListening... (Speak now)")
+    print("\nListening... (Speak now)" if LANGUAGE == "en" else "\nसुन्दैछु... (बोल्नुहोस्)")
     arduino.send("LISTEN")
     try:
         recording = sd.rec(int(duration * fs), samplerate=fs, channels=1, dtype="int16")
@@ -229,18 +270,18 @@ def listen(duration=4, fs=16000):
 
     arduino.send("IDLE")
 
-    # Skip network call if recording is silent
     rms = float(np.sqrt(np.mean(recording.astype(np.float32) ** 2)))
     if rms < SILENCE_THRESHOLD:
         return ""
 
     audio_data = sr.AudioData(recording.tobytes(), fs, 2)
+    stt_lang = "ne-NP" if LANGUAGE == "ne" else "en-US"
     try:
-        text = recognizer.recognize_google(audio_data)
+        text = recognizer.recognize_google(audio_data, language=stt_lang)
         print(f"You said: {text}")
         return text.lower()
     except sr.UnknownValueError:
-        return ""
+        return "__UNCLEAR__"
     except sr.RequestError:
         print("Internet needed for Google speech recognition.")
         return ""
@@ -250,48 +291,65 @@ def listen(duration=4, fs=16000):
 # 5. QUESTION & ANSWER LOGIC
 # ==========================================================
 def get_reply(query):
-    if any(word in query for word in ("stop", "bye", "exit", "shutdown")):
+    query_norm = query.translate(NEPALI_DIGITS)
+
+    if any(word in query_norm for word in ("stop", "bye", "exit", "shutdown", "बन्द", "बाइ", "रोक")):
         return "EXIT"
 
-    if "reload" in query and any(w in query for w in ("data", "knowledge", "file", "json")):
-        return "Knowledge base reloaded!" if kb.reload() else "Failed to reload knowledge base."
+    if "reload" in query_norm or ("फाइल" in query_norm and "रिफ्रेस" in query_norm):
+        ok = kb.reload()
+        if LANGUAGE == "ne":
+            return "डाटा रिफ्रेस भयो।" if ok else "डाटा लोड गर्न सकिएन।"
+        return "Knowledge base reloaded!" if ok else "Failed to reload knowledge base."
 
-    if "time" in query:
-        return f"The current time is {datetime.datetime.now().strftime('%I:%M %p')}."
+    if any(w in query_norm for w in ("time", "समय", "बजे", "टाइम")):
+        now = datetime.datetime.now().strftime("%I:%M %p")
+        return f"अहिलेको समय {now} भएको छ।" if LANGUAGE == "ne" else f"The current time is {now}."
 
-    if "date" in query or "today" in query:
-        return f"Today's date is {datetime.datetime.now().strftime('%A, %B %d, %Y')}."
+    if any(w in query_norm for w in ("date", "today", "मिति", "आज", "गते")):
+        today = datetime.datetime.now().strftime("%A, %B %d, %Y")
+        return f"आजको मिति {today} हो।" if LANGUAGE == "ne" else f"Today's date is {today}."
 
-    if any(k in query for k in ("ward chief", "ward chairman", "ward president", "ward chair", "wada adakshya")):
-        match = re.search(r"\b(1[01]|[1-9])\b", query)
+    if any(k in query_norm for k in ("ward chief", "ward chairman", "ward president", "ward chair", "वडा अध्यक्ष", "वडाध्यक्ष", "अध्यक्ष")):
+        match = re.search(r"\b(1[01]|[1-9])\b", query_norm)
         ward_num = match.group(1) if match else "11"
         if ward_num in kb.ward_chiefs:
-            return kb.ward_chiefs[ward_num]
+            return kb.ward_chiefs[ward_num].get(LANGUAGE, kb.ward_chiefs[ward_num].get("en", ""))
 
-    if "mayor" in query or "nagar" in query:
-        for city, answer in kb.mayors.items():
-            if city in query:
-                return answer
-        if "morang" in query and kb.mayors:
+    if any(k in query_norm for k in ("deputy mayor", "upa mayor", "vice mayor", "उपमेयर", "उपप्रमुख", "उप प्रमुख")):
+        kb_answer = kb.search(query_norm)
+        if kb_answer:
+            return kb_answer
+
+    if any(k in query_norm for k in ("mayor", "nagar", "मेयर", "नगर प्रमुख", "प्रमुख")):
+        for city, info in kb.mayors.items():
+            aliases = info.get("aliases", [city])
+            if any(alias.lower() in query_norm for alias in aliases):
+                return info.get(LANGUAGE, info.get("en", ""))
+        if ("morang" in query_norm or "मोरङ" in query_norm) and kb.mayors:
+            if LANGUAGE == "ne":
+                return "मोरङ जिल्लामा ९ वटा नगरपालिका छन्। कुन नगरपालिकाको मेयर जान्न चाहनुहुन्छ?"
             cities = ", ".join(c.title() for c in kb.mayors)
             return f"Morang has {len(kb.mayors)} municipalities: {cities}. Ask me the mayor of any of them."
         if "belbari" in kb.mayors:
-            return kb.mayors["belbari"]
+            return kb.mayors["belbari"].get(LANGUAGE, kb.mayors["belbari"].get("en", ""))
 
-    if any(k in query for k in ("where are we", "my location", "current location", "this place")):
-        return f"We are currently in {kb.location}"
+    if any(k in query_norm for k in ("where are we", "my location", "current location", "this place", "ठाउँ", "ठेगाना", "कहाँ छौं")):
+        loc_key = "current_ne" if LANGUAGE == "ne" else "current"
+        return kb.location.get(loc_key, kb.location.get("current", ""))
 
-    kb_answer = kb.search(query)
+    kb_answer = kb.search(query_norm)
     if kb_answer:
         return kb_answer
 
-    if any(word in query for word in ("hello", "hi", "namaste")):
-        return (
-            "Namaste! I am your Belbari 11 assistant. Ask me about Belbari, "
-            "Betana wetland, schools, ward chiefs, Morang mayors, teachers, time, or date."
-        )
+    if any(word in query_norm for word in ("hello", "hi", "namaste", "नमस्ते", "नमस्कार", "हेलो")):
+        if LANGUAGE == "ne":
+            return "नमस्ते! म तपाईंलाई बेलबारी र बेलबारी ११ बारे मद्दत गर्न तयार छु। के जान्न चाहनुहुन्छ?"
+        return "Namaste! I am ready to help you with Belbari and Belbari 11. What would you like to know?"
 
-    return "Sorry, I did not find that in my Belbari knowledge base. You can add it to belbari_knowledge.json!"
+    if LANGUAGE == "ne":
+        return "माफ गर्नुहोस्, यो विषयमा मेरो जानकारीमा डाटा भेटिएन। कृपया बेलबारी, बेतना, विद्यालय, वा मेयरबारे सोध्नुहोस्।"
+    return "Sorry, I do not have data on that topic yet. Please ask about Belbari, Betana, schools, or local leaders."
 
 
 # ==========================================================
@@ -299,14 +357,26 @@ def get_reply(query):
 # ==========================================================
 if __name__ == "__main__":
     try:
-        speak("Namaste! I am ready. Ask me anything about Belbari 11.")
+        welcome_msg = (
+            "नमस्ते! म बेलबारी ११ को आवाज सहायक हुँ। बेलबारी, बेतना सिमसार, विद्यालय, वा मेयरबारे जे पनि सोध्नुहोस्।"
+            if LANGUAGE == "ne"
+            else "Namaste! I am your Belbari 11 voice assistant. Ask me anything about Belbari, Betana, schools, or local leaders."
+        )
+        speak(welcome_msg)
         while True:
             command = listen()
             if not command:
                 continue
+            if command == "__UNCLEAR__":
+                speak(
+                    "माफ गर्नुहोस्, मैले तपाईंको आवाज स्पष्ट सुनिनँ। कृपया फेरि बोल्नुहोस्।"
+                    if LANGUAGE == "ne"
+                    else "Sorry, I could not hear you clearly. Please speak again."
+                )
+                continue
             reply = get_reply(command)
             if reply == "EXIT":
-                speak("Goodbye!")
+                speak("धन्यवाद, बाइ!" if LANGUAGE == "ne" else "Goodbye!")
                 break
             speak(reply)
     except KeyboardInterrupt:

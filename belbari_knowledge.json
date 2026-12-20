@@ -1,99 +1,323 @@
 {
   "location": {
     "current": "Belbari 11, Laxmimarga, Morang, Koshi Province, Nepal.",
-    "municipality": "Belbari Municipality",
-    "district": "Morang District",
-    "province": "Koshi Province, Nepal"
+    "current_ne": "बेलबारी ११, लक्ष्मीमार्ग, मोरङ, कोशी प्रदेश, नेपाल।"
   },
   "mayors": {
-    "biratnagar": "Nagesh Koirala is the Mayor of Biratnagar Metropolitan City.",
-    "belbari": "Dil Prasad Rai is the Mayor of Belbari Municipality.",
-    "sundar haraicha": "Kedar Prasad Guragain is the Mayor of Sundar Haraicha Municipality.",
-    "urlabari": "Ganga Prasad Kharel is the Mayor of Urlabari Municipality.",
-    "pathari": "Mohan Prasad Tumbapo is the Mayor of Pathari Sanischare Municipality.",
-    "letang": "Bhupendra Kumar Lawoti is the Mayor of Letang Municipality.",
-    "rangeli": "Dilip Kumar Agrawal is the Mayor of Rangeli Municipality.",
-    "ratuwamai": "Nageswar Prasad Singh Gangai is the Mayor of Ratuwamai Municipality.",
-    "sunawarshi": "Shyam Prasad Rajbanshi is the Mayor of Sunawarshi Municipality."
+    "biratnagar": {
+      "en": "Nagesh Koirala is the Mayor of Biratnagar Metropolitan City.",
+      "ne": "विराटनगर महानगरपालिकाका मेयर नागेश कोइराला हुनुहुन्छ।",
+      "aliases": ["biratnagar", "विराटनगर", "बिराटनगर"]
+    },
+    "belbari": {
+      "en": "Dil Prasad Rai is the Mayor of Belbari Municipality.",
+      "ne": "बेलबारी नगरपालिकाका मेयर दिल प्रसाद राई हुनुहुन्छ।",
+      "aliases": ["belbari", "बेलबारी"]
+    },
+    "sundar haraicha": {
+      "en": "Kedar Prasad Guragain is the Mayor of Sundar Haraicha Municipality.",
+      "ne": "सुन्दरहरैंचा नगरपालिकाका मेयर केदार प्रसाद गुरागाईं हुनुहुन्छ।",
+      "aliases": ["sundar haraicha", "sundarharaicha", "सुन्दरहरैंचा", "सुन्दर हरैंचा"]
+    },
+    "urlabari": {
+      "en": "Ganga Prasad Kharel is the Mayor of Urlabari Municipality.",
+      "ne": "उर्लाबारी नगरपालिकाका मेयर गंगा प्रसाद खरेल हुनुहुन्छ।",
+      "aliases": ["urlabari", "उर्लाबारी"]
+    },
+    "pathari": {
+      "en": "Mohan Prasad Tumbapo is the Mayor of Pathari Sanischare Municipality.",
+      "ne": "पथरी शनिश्चरे नगरपालिकाका मेयर मोहन प्रसाद तुम्बापो हुनुहुन्छ।",
+      "aliases": ["pathari", "पथरी"]
+    },
+    "letang": {
+      "en": "Bhupendra Kumar Lawoti is the Mayor of Letang Municipality.",
+      "ne": "लेटाङ नगरपालिकाका मेयर भूपेन्द्र कुमार लावती हुनुहुन्छ।",
+      "aliases": ["letang", "लेटाङ"]
+    },
+    "rangeli": {
+      "en": "Dilip Kumar Agrawal is the Mayor of Rangeli Municipality.",
+      "ne": "रंगेली नगरपालिकाका मेयर दिलीप कुमार अग्रवाल हुनुहुन्छ।",
+      "aliases": ["rangeli", "रंगेली"]
+    },
+    "ratuwamai": {
+      "en": "Nageswar Prasad Singh Gangai is the Mayor of Ratuwamai Municipality.",
+      "ne": "रतुवामाई नगरपालिकाका मेयर नागेश्वर प्रसाद सिंह गन्गाई हुनुहुन्छ।",
+      "aliases": ["ratuwamai", "रतुवामाई"]
+    },
+    "sunawarshi": {
+      "en": "Shyam Prasad Rajbanshi is the Mayor of Sunawarshi Municipality.",
+      "ne": "सुनवर्षी नगरपालिकाका मेयर श्याम प्रसाद राजवंशी हुनुहुन्छ।",
+      "aliases": ["sunawarshi", "सुनवर्षी"]
+    }
   },
   "ward_chiefs": {
-    "1": "Mani Bahadur Pulami Magar is the Ward Chief of Belbari Ward 1.",
-    "2": "Krishna Bahadur Gurung is the Ward Chief of Belbari Ward 2.",
-    "3": "Yogendra Prasad Subedi is the Ward Chief of Belbari Ward 3.",
-    "4": "Chandra Bahadur Limbu is the Ward Chief of Belbari Ward 4.",
-    "5": "Dilli Bahadur Katuwal is the Ward Chief of Belbari Ward 5.",
-    "6": "Tek Bahadur Rai is the Ward Chief of Belbari Ward 6.",
-    "7": "Sunita Chaudhary is the Ward Chief of Belbari Ward 7.",
-    "8": "Dhanapati Gautam is the Ward Chief of Belbari Ward 8.",
-    "9": "Saligram Basnet is the Ward Chief of Belbari Ward 9.",
-    "10": "Ganga Bahadur Yakha is the Ward Chief of Belbari Ward 10.",
-    "11": "Bikram Rai is the Ward Chief of Belbari Ward 11."
+    "1": {
+      "en": "Mani Bahadur Pulami Magar is the Ward Chief of Belbari Ward 1.",
+      "ne": "बेलबारी वडा नम्बर १ का वडा अध्यक्ष मणि बहादुर पुलामी मगर हुनुहुन्छ।"
+    },
+    "2": {
+      "en": "Krishna Bahadur Gurung is the Ward Chief of Belbari Ward 2.",
+      "ne": "बेलबारी वडा नम्बर २ का वडा अध्यक्ष कृष्ण बहादुर गुरुङ हुनुहुन्छ।"
+    },
+    "3": {
+      "en": "Yogendra Prasad Subedi is the Ward Chief of Belbari Ward 3.",
+      "ne": "बेलबारी वडा नम्बर ३ का वडा अध्यक्ष योगेन्द्र प्रसाद सुवेदी हुनुहुन्छ।"
+    },
+    "4": {
+      "en": "Chandra Bahadur Limbu is the Ward Chief of Belbari Ward 4.",
+      "ne": "बेलबारी वडा नम्बर ४ का वडा अध्यक्ष चन्द्र बहादुर लिम्बू हुनुहुन्छ।"
+    },
+    "5": {
+      "en": "Dilli Bahadur Katuwal is the Ward Chief of Belbari Ward 5.",
+      "ne": "बेलबारी वडा नम्बर ५ का वडा अध्यक्ष डिल्ली बहादुर कटुवाल हुनुहुन्छ।"
+    },
+    "6": {
+      "en": "Tek Bahadur Rai is the Ward Chief of Belbari Ward 6.",
+      "ne": "बेलबारी वडा नम्बर ६ का वडा अध्यक्ष टेक बहादुर राई हुनुहुन्छ।"
+    },
+    "7": {
+      "en": "Sunita Chaudhary is the Ward Chief of Belbari Ward 7.",
+      "ne": "बेलबारी वडा नम्बर ७ की वडा अध्यक्ष सुनिता चौधरी हुनुहुन्छ।"
+    },
+    "8": {
+      "en": "Dhanapati Gautam is the Ward Chief of Belbari Ward 8.",
+      "ne": "बेलबारी वडा नम्बर ८ का वडा अध्यक्ष धनपति गौतम हुनुहुन्छ।"
+    },
+    "9": {
+      "en": "Saligram Basnet is the Ward Chief of Belbari Ward 9.",
+      "ne": "बेलबारी वडा नम्बर ९ का वडा अध्यक्ष शालिग्राम बस्नेत हुनुहुन्छ।"
+    },
+    "10": {
+      "en": "Ganga Bahadur Yakha is the Ward Chief of Belbari Ward 10.",
+      "ne": "बेलबारी वडा नम्बर १० का वडा अध्यक्ष गंगा बहादुर याखा हुनुहुन्छ।"
+    },
+    "11": {
+      "en": "Bikram Rai is the Ward Chief of Belbari Ward 11.",
+      "ne": "बेलबारी वडा नम्बर ११ का वडा अध्यक्ष विक्रम राई हुनुहुन्छ।"
+    }
   },
   "entries": [
     {
       "id": "belbari_overview",
-      "tags": ["belbari", "about belbari", "tell me about belbari", "municipality", "history", "where is belbari"],
-      "answer": "Belbari is a municipality in Morang District, Koshi Province, eastern Nepal. It lies along the Mahendra Highway between Biratchowk and Kanepokhari, bordered to the north and east by the Charkose Jhadi forest. It has 11 wards."
+      "priority": 1,
+      "tags": [
+        "belbari", "about belbari", "municipality", "बेलबारी", "बेलबारी बारे", "नगरपालिका", "कहाँ पर्छ"
+      ],
+      "answer": "Belbari is a municipality in Morang District, Koshi Province, eastern Nepal. Established in 2014 (expanded in 2017), it covers 132.79 sq km along the Mahendra Highway with 11 wards and a population of 81,771 (2021 census).",
+      "answer_ne": "बेलबारी कोशी प्रदेशको मोरङ जिल्लामा पर्ने एक प्रमुख नगरपालिका हो। २०७१ सालमा स्थापित भई २०७३ मा विस्तार भएको यो नगरपालिका १३२.७९ वर्ग कि.मि. क्षेत्रफलमा फैलिएको छ। पूर्व-पश्चिम महेन्द्र राजमार्गमा पर्ने बेलबारीमा ११ वटा वडा र २०७८ को जनगणना अनुसार ८१,७७१ जनसंख्या छ।"
+    },
+    {
+      "id": "belbari_deputy_mayor",
+      "priority": 3,
+      "tags": [
+        "deputy mayor", "upa mayor", "vice mayor", "nitu thapa", "उपमेयर", "उपप्रमुख", "उप प्रमुख", "नितु थापा"
+      ],
+      "answer": "Nitu Thapa (Nitu Thapa Koirala) is the Deputy Mayor (Upa-Mayor) of Belbari Municipality.",
+      "answer_ne": "बेलबारी नगरपालिकाको उपप्रमुख (उपमेयर) नितु थापा (नितु थापा कोइराला) हुनुहुन्छ।"
+    },
+    {
+      "id": "belbari_cao_leadership",
+      "priority": 2,
+      "tags": [
+        "administrative officer", "cao", "purushottam", "former mayor", "gyanendra subedi", "प्रमुख प्रशासकीय अधिकृत", "प्रशासकीय", "पूर्व मेयर", "ज्ञानेन्द्र सुवेदी"
+      ],
+      "answer": "The Mayor of Belbari is Dil Prasad Rai, Deputy Mayor is Nitu Thapa, and Chief Administrative Officer is Purushottam Dhakal. Former Mayor Gyanendra Subedi is a prominent leader from Belbari who also served in the Koshi Province Assembly.",
+      "answer_ne": "बेलबारी नगरपालिकाका प्रमुख (मेयर) दिल प्रसाद राई, उपप्रमुख नितु थापा र प्रमुख प्रशासकीय अधिकृत पुरुषोत्तम ढकाल हुनुहुन्छ। पूर्व मेयर ज्ञानेन्द्र सुवेदी बेलबारीका प्रमुख राजनीतिक व्यक्तित्व हुनुहुन्छ।"
+    },
+    {
+      "id": "belbari_politics_mp",
+      "priority": 2,
+      "tags": [
+        "constituency", "morang 3", "mp", "parliament", "sunil sharma", "man bahadur limbu", "election", "politics",
+        "निर्वाचन क्षेत्र", "मोरङ ३", "सांसद", "प्रतिनिधिसभा", "प्रदेशसभा", "राजनीति", "सुनील शर्मा", "मान बहादुर लिम्बू"
+      ],
+      "answer": "Belbari lies in Morang Constituency No. 3. In the 2022 elections, Dr. Sunil Sharma was elected MP for Morang-3 and Man Bahadur Limbu was elected to the Koshi Provincial Assembly from Morang-3(A).",
+      "answer_ne": "बेलबारी मोरङ निर्वाचन क्षेत्र नम्बर ३ अन्तर्गत पर्दछ। २०७९ को निर्वाचनमा मोरङ-३ बाट प्रतिनिधिसभा सदस्यमा डा. सुनील शर्मा र प्रदेशसभा मोरङ-३(क) बाट मान बहादुर लिम्बू निर्वाचित हुनुभएको थियो।"
+    },
+    {
+      "id": "belbari_population_area",
+      "priority": 2,
+      "tags": [
+        "population", "area", "census", "households", "how big", "जनसंख्या", "क्षेत्रफल", "घरधुरी", "कति जनसंख्या", "कति ठूलो"
+      ],
+      "answer": "According to the 2021 Nepal Census, Belbari Municipality has a population of 81,771 (38,297 males and 43,474 females) across 20,459 households, covering an area of 132.79 sq km.",
+      "answer_ne": "२०७८ सालको जनगणना अनुसार बेलबारी नगरपालिकाको कुल जनसंख्या ८१,७७१ (३८,२९७ पुरुष र ४३,४७४ महिला) र घरधुरी २०,४५९ रहेको छ। यसको कुल क्षेत्रफल १३२.७९ वर्ग किलोमिटर छ।"
+    },
+    {
+      "id": "belbari_hospital_health",
+      "priority": 2,
+      "tags": [
+        "hospital", "health", "clinic", "medical", "doctor", "नगर अस्पताल", "अस्पताल", "स्वास्थ्य", "उपचार", "डाक्टर"
+      ],
+      "answer": "Belbari Nagar Hospital (Belbari Municipal Hospital) is the primary government hospital run by Belbari Municipality, alongside local health posts and private clinics.",
+      "answer_ne": "बेलबारी नगरपालिकाद्वारा सञ्चालित बेलबारी नगर अस्पताल यहाँको मुख्य सरकारी अस्पताल हो। यसका साथै विभिन्न वडामा स्वास्थ्य चौकी र निजी क्लिनिकहरू पनि छन्।"
+    },
+    {
+      "id": "belbari_rivers",
+      "priority": 2,
+      "tags": [
+        "river", "rivers", "lohandra", "water", "खोला", "नदी", "लोहन्द्रा", "बेतना खोला"
+      ],
+      "answer": "The Lohandra River is the main river flowing through the Belbari region of Morang, alongside local streams and the Betana Wetland.",
+      "answer_ne": "लोहन्द्रा खोला बेलबारी क्षेत्र भएर बग्ने मुख्य नदी हो। यसका साथै स्थानीय खोलानाला र बेतना सिमसार प्रमुख जलस्रोत हुन्।"
+    },
+    {
+      "id": "belbari_sports_stadium",
+      "priority": 2,
+      "tags": [
+        "stadium", "football", "gold cup", "sports", "laxmi khel maidan", "रंगशाला", "खेलकुद", "फुटबल", "गोल्डकप", "लक्ष्मी खेल मैदान"
+      ],
+      "answer": "Laxmi Khel Maidan (Laxmimarga Stadium) in Belbari-11 is famous for hosting the annual Belbari Gold Cup football tournament, attracting top clubs from Nepal and India.",
+      "answer_ne": "बेलबारी ११ लक्ष्मीमार्गस्थित लक्ष्मी खेल मैदान (रंगशाला) वार्षिक बेलबारी गोल्डकप फुटबल प्रतियोगिताका लागि प्रसिद्ध छ, जहाँ नेपाल र भारतका प्रमुख क्लबहरू सहभागी हुन्छन्।"
+    },
+    {
+      "id": "morang_district_overview",
+      "priority": 2,
+      "tags": [
+        "morang", "morang district", "headquarters", "biratnagar", "rural municipality",
+        "मोरङ", "मोरङ जिल्ला", "सदरमुकाम", "कति स्थानीय तह", "गाउँपालिका"
+      ],
+      "answer": "Morang District in Koshi Province has its headquarters in Biratnagar. It covers 1,855 sq km with a population of 1,147,186 (2021 census) and has 17 local levels: 1 Metropolitan City (Biratnagar), 8 Municipalities (including Belbari), and 8 Rural Municipalities.",
+      "answer_ne": "मोरङ कोशी प्रदेशको एक प्रमुख जिल्ला हो, जसको सदरमुकाम विराटनगर हो। १,८५५ वर्ग कि.मि. क्षेत्रफल र ११,४७,१८६ जनसंख्या रहेको मोरङमा जम्मा १७ स्थानीय तह छन्: १ महानगरपालिका (विराटनगर), ८ नगरपालिका (बेलबारी सहित) र ८ गाउँपालिका।"
     },
     {
       "id": "belbari_11",
-      "tags": ["belbari 11", "ward 11", "laxmimarga", "laxmi marga", "dangihat", "our ward", "my place"],
-      "answer": "Belbari Ward 11 is located in the Laxmimarga and Dangihat area of Belbari Municipality, Morang. The Ward 11 Chief is Bikram Rai. The Ward 11 office email is ward11@belbarimun.gov.np and contact number is 9852055523."
+      "priority": 1,
+      "tags": [
+        "belbari 11", "ward 11", "laxmimarga", "dangihat", "बेलबारी ११", "वडा ११", "लक्ष्मीमार्ग", "डाँगीहाट", "हाम्रो वडा"
+      ],
+      "answer": "Belbari Ward 11 is in Laxmimarga and Dangihat. Ward 11 Chief is Bikram Rai and phone is 9852055523.",
+      "answer_ne": "बेलबारी वडा नम्बर ११ लक्ष्मीमार्ग र डाँगीहाट क्षेत्रमा पर्दछ। यहाँका वडा अध्यक्ष विक्रम राई हुनुहुन्छ र वडा कार्यालयको फोन नम्बर ९८५२०५५५२३ हो।"
     },
     {
       "id": "municipality_contact",
-      "tags": ["office", "municipality office", "phone", "contact", "number", "helpline", "nagarpalika"],
-      "answer": "The Belbari Municipality office contact number is 021-434259, and the Ward 11 office contact number is 9852055523."
+      "tags": [
+        "office", "phone", "contact", "number", "कार्यालय", "फोन", "नम्बर", "सम्पर्क", "नगरपालिका"
+      ],
+      "answer": "Belbari Municipality phone is 021-434259, and Ward 11 phone is 9852055523.",
+      "answer_ne": "बेलबारी नगरपालिकाको सम्पर्क नम्बर ०२१-४३४२५९ हो र वडा नम्बर ११ कार्यालयको नम्बर ९८५२०५५५२३ हो।"
     },
     {
       "id": "wards_list",
-      "tags": ["wards", "how many wards", "all wards", "ward list"],
-      "answer": "Belbari Municipality has 11 wards: Ward 1 Belbari main market, Ward 2 Ramite area, Ward 3 Belbari Multiple Campus area, Ward 4 Budhabare and Betana, Ward 5 Kaseni, Ward 6 Sombare, Ward 7 Bahuni, Ward 8 Dangihat bazaar, Ward 9 Dangihat, Ward 10 Bhaunne, and Ward 11 Laxmimarga."
+      "tags": [
+        "wards", "how many wards", "all wards", "कति वडा", "वडा संख्या", "सबै वडा"
+      ],
+      "answer": "Belbari Municipality has 11 wards, from Ward 1 Belbari market to Ward 11 Laxmimarga.",
+      "answer_ne": "बेलबारी नगरपालिकामा जम्मा ११ वटा वडा छन्: वडा १ बेलबारी बजार, २ रमिते, ३ क्याम्पस क्षेत्र, ४ बुधबारे र बेतना, ५ कसेनी, ६ सोमबारे, ७ बाहुनी, ८ र ९ डाँगीहाट, १० भाउन्ने, र वडा ११ लक्ष्मीमार्ग।"
     },
     {
       "id": "highway",
-      "tags": ["highway", "road", "mahendra", "east west", "transport", "bus", "travel"],
-      "answer": "The Mahendra Highway, also known as the East-West Highway or NH01, runs directly through Belbari, connecting it west to Biratchowk, Itahari, and Biratnagar, and east to Kanepokhari, Pathari, and Damak."
+      "tags": [
+        "highway", "road", "mahendra", "राजमार्ग", "सडक", "महेन्द्र", "बाटो", "यातायात"
+      ],
+      "answer": "The Mahendra Highway (East-West Highway) runs directly through Belbari.",
+      "answer_ne": "पूर्व-पश्चिम महेन्द्र राजमार्ग बेलबारीको बीचबाटै जान्छ, जसले पश्चिममा विराटचोक र इटहरी तथा पूर्वमा कानेपोखरी र पथरी जोड्छ।"
     },
     {
       "id": "betana_wetland",
-      "tags": ["betana", "simsar", "wetland", "lake", "pond", "tourism", "famous", "visit", "park", "boating", "birds"],
-      "answer": "Betana Wetland, locally called Betana Simsar, is the most famous eco-tourism spot in Belbari, located right beside the Mahendra Highway in Ward 4. It features a large pond, boating, walking trails, a wildlife rescue area, and migratory birds."
+      "tags": [
+        "betana", "simsar", "wetland", "lake", "famous", "visit", "बेतना", "सिमसार", "घुम्ने ठाउँ", "प्रसिद्ध", "पार्क"
+      ],
+      "answer": "Betana Wetland (Betana Simsar) is Belbari's famous eco-tourism spot in Ward 4 beside the Mahendra Highway.",
+      "answer_ne": "बेतना सिमसार बेलबारीको सबैभन्दा प्रसिद्ध पर्यटकीय स्थल हो। यो वडा नम्बर ४ मा महेन्द्र राजमार्ग छेउमै छ, जहाँ डुङ्गा सयर, हिँड्ने बाटो र चराचुरुङ्गी हेर्न सकिन्छ।"
     },
     {
       "id": "charkose_jhadi",
-      "tags": ["forest", "jungle", "charkose", "jhadi", "nature", "trees"],
-      "answer": "Charkose Jhadi, one of Nepal's largest tropical hardwood forest belts, borders the northern and eastern parts of Belbari Municipality."
+      "tags": [
+        "forest", "jungle", "charkose", "jhadi", "चारकोसे", "झाडी", "जंगल", "वन"
+      ],
+      "answer": "Charkose Jhadi forest borders the northern and eastern parts of Belbari Municipality.",
+      "answer_ne": "नेपालको प्रसिद्ध चारकोसे झाडी जंगल बेलबारी नगरपालिकाको उत्तर र पूर्व भागमा फैलिएको छ।"
     },
     {
       "id": "other_parks",
-      "tags": ["srijana park", "bhaunne", "amana", "sisouli", "ramite", "picnic"],
-      "answer": "Besides Betana Wetland, Belbari has Srijana Park in Bhaunne Ward 10, Amana Sisouli Park, and the Ramite tourism area."
+      "tags": [
+        "srijana park", "bhaunne", "amana", "ramite", "सृजना पार्क", "भाउन्ने", "अमाना", "रमिते"
+      ],
+      "answer": "Other parks in Belbari include Srijana Park in Ward 10, Amana Sisouli Park, and Ramite tourism area.",
+      "answer_ne": "बेलबारीमा वडा १० भाउन्नेको सृजना पार्क, अमाना सिसौली पार्क र रमिते पर्यटकीय क्षेत्र पनि रहेका छन्।"
+    },
+    {
+      "id": "chatbot_creators",
+      "priority": 2,
+      "tags": [
+        "who made you", "creator", "built by", "developer", "student", "tez raj", "pandey", "krishang", "grade 8",
+        "कसले बनायो", "बनाउने", "निर्माता", "तेज राज", "पाण्डे", "कृषाङ", "कक्षा ८", "विद्यार्थी"
+      ],
+      "answer": "This chatbot was built by Tez Raj Pandey and Krishang Rai, Grade 8 students of Mount Everest English Boarding School, Belbari 11, Laxmimarga.",
+      "answer_ne": "यो च्याटबोट बेलबारी ११ लक्ष्मीमार्गस्थित माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलको कक्षा ८ मा अध्ययनरत विद्यार्थी तेज राज पाण्डे र कृषाङ राईले बनाएका हुन्।"
+    },
+    {
+      "id": "mount_everest_school",
+      "priority": 3,
+      "tags": [
+        "mount everest", "mt everest", "everest boarding", "everest school", "about mount everest",
+        "माउन्ट एभरेस्ट", "एभरेस्ट स्कुल", "बोर्डिङ स्कुल", "विद्यालय बारे"
+      ],
+      "answer": "Mount Everest English Secondary Boarding School is a private school located in Laxmimarga, Belbari 11, Morang, near Laxmimarga Stadium. Established in 2056 BS, its Principal is Jagat Bahadur Basnet and Vice Principal is Nabir Kumar Rai. Dedicated teachers include Rabin Sir (Science and Optional Math), Yubaraj Bhetwal Sir, and our English teacher. This voice chatbot was built by its Grade 8 students, Tez Raj Pandey and Krishang Rai.",
+      "answer_ne": "माउन्ट एभरेस्ट इङ्लिस सेकेन्डरी बोर्डिङ स्कुल बेलबारी ११ लक्ष्मीमार्गमा, लक्ष्मीमार्ग रंगशाला नजिकै अवस्थित एक निजी विद्यालय हो। वि.सं. २०५६ मा स्थापित यस विद्यालयका प्रधानाध्यापक जगत बहादुर बस्नेत र सहायक प्रधानाध्यापक नबीर कुमार राई हुनुहुन्छ। यहाँ रविन सर (विज्ञान र ऐच्छिक गणित), युवराज भेटवाल सर र अंग्रेजी शिक्षकजस्ता समर्पित शिक्षकहरू हुनुहुन्छ। यो आवाज च्याटबोट यसै विद्यालयको कक्षा ८ का विद्यार्थी तेज राज पाण्डे र कृषाङ राईले बनाएका हुन्।"
+    },
+    {
+      "id": "belbari_total_schools",
+      "priority": 2,
+      "tags": [
+        "how many schools in belbari", "total schools", "belbari schools", "community schools", "private schools",
+        "बेलबारीमा कति वटा विद्यालय", "कति वटा स्कुल", "जम्मा विद्यालय", "सामुदायिक विद्यालय", "निजी विद्यालय"
+      ],
+      "answer": "Belbari Municipality has around 65 to 68 schools in total: 31 to 32 community (public) schools and 34 to 35 institutional (private) schools across its 11 wards.",
+      "answer_ne": "बेलबारी नगरपालिकाभर जम्मा करिब ६५ देखि ६८ वटा विद्यालय छन्। जसमा ३१ देखि ३२ वटा सामुदायिक (सरकारी) विद्यालय र ३४ देखि ३५ वटा संस्थागत (निजी/बोर्डिङ) विद्यालय पर्दछन्।"
     },
     {
       "id": "schools_belbari11",
-      "tags": ["school", "schools", "laxmi", "gyanodaya", "college", "campus", "study", "education"],
-      "answer": "Notable educational institutions in Belbari 11 include Shree Laxmi Secondary School in Dangihat Laxmimarga and Morang Gyanodaya Secondary English School. For higher education, Belbari Multiple Campus is located in Ward 3."
+      "priority": 2,
+      "tags": [
+        "school", "schools", "laxmi", "gyanodaya", "campus", "belbari 11 school", "laxmimarga school",
+        "स्कुल", "विद्यालय", "लक्ष्मी माध्यमिक", "ज्ञानोदय", "कलेज", "क्याम्पस", "बेलबारी ११ मा कति"
+      ],
+      "answer": "Major schools in Belbari 11 (Laxmimarga) include Mount Everest English Boarding School (private, est. 2056 BS), Shree Laxmi Secondary School (public, est. 2033 BS), and Morang Gyanodaya Secondary English School. Belbari Multiple Campus is in Ward 3.",
+      "answer_ne": "बेलबारी ११ लक्ष्मीमार्गका प्रमुख विद्यालयहरूमा माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुल (निजी, वि.सं. २०५६), श्री लक्ष्मी माध्यमिक विद्यालय (सामुदायिक, वि.सं. २०३३), र मोरङ ज्ञानोदय माध्यमिक अंग्रेजी विद्यालय पर्दछन्। उच्च शिक्षाका लागि वडा ३ मा बेलबारी बहुमुखी क्याम्पस छ।"
     },
     {
       "id": "teacher_principal",
-      "tags": ["principal", "headmaster", "head sir", "school head"],
-      "answer": "Our Principal leads the school and guides all students and teachers."
+      "priority": 2,
+      "tags": [
+        "principal", "headmaster", "jagat bahadur", "प्रधानाध्यापक", "प्रिन्सिपल", "हेडसर", "जगत बहादुर"
+      ],
+      "answer": "Jagat Bahadur Basnet is the Principal of Mount Everest English Boarding School.",
+      "answer_ne": "माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलका प्रधानाध्यापक (प्रिन्सिपल) जगत बहादुर बस्नेत हुनुहुन्छ।"
+    },
+    {
+      "id": "teacher_vice_principal",
+      "priority": 3,
+      "tags": [
+        "vice principal", "assistant principal", "nabir kumar", "सहायक प्रधानाध्यापक", "भाइस प्रिन्सिपल", "नबीर कुमार"
+      ],
+      "answer": "Nabir Kumar Rai is the Vice Principal of Mount Everest English Boarding School.",
+      "answer_ne": "माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलका सहायक प्रधानाध्यापक (भाइस प्रिन्सिपल) नबीर कुमार राई हुनुहुन्छ।"
     },
     {
       "id": "teacher_science_math",
-      "tags": ["rabin", "science", "math", "optional math", "mathematics"],
-      "answer": "Rabin Sir teaches Science and Optional Mathematics."
+      "tags": [
+        "rabin", "science", "math", "रविन", "रबिन", "विज्ञान", "गणित", "साइन्स", "म्याथ"
+      ],
+      "answer": "Rabin Sir teaches Science and Optional Mathematics.",
+      "answer_ne": "रविन सरले विज्ञान र ऐच्छिक गणित पढाउनुहुन्छ।"
     },
     {
       "id": "teacher_yubaraj",
-      "tags": ["yubaraj", "bhetwal", "yubaraj sir"],
-      "answer": "Yubaraj Bhetwal Sir is one of our dedicated teachers."
+      "tags": [
+        "yubaraj", "bhetwal", "युवराज", "भेटवाल"
+      ],
+      "answer": "Yubaraj Bhetwal Sir is one of our dedicated teachers.",
+      "answer_ne": "युवराज भेटवाल सर हाम्रो विद्यालयका एक समर्पित शिक्षक हुनुहुन्छ।"
     },
     {
       "id": "teacher_english",
-      "tags": ["english", "english teacher", "grammar"],
-      "answer": "Our English teacher helps us with grammar, reading, and writing."
+      "tags": [
+        "english", "english teacher", "अंग्रेजी", "इङ्लिस"
+      ],
+      "answer": "Our English teacher helps us with grammar, reading, and writing.",
+      "answer_ne": "हाम्रो अंग्रेजी शिक्षकले हामीलाई व्याकरण, पठन र लेखनमा मद्दत गर्नुहुन्छ।"
     }
   ]
 }
