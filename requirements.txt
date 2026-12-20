@@ -6,3 +6,4 @@ miniaudio
 
 # Optional: uncomment the line below if connecting an Arduino Uno over USB serial
 # pyserial
+#python -c "import sounddevice as sd; print(sd.query_devices())"
