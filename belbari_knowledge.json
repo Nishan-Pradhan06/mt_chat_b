@@ -101,7 +101,8 @@
       "id": "belbari_overview",
       "priority": 1,
       "tags": [
-        "belbari", "about belbari", "municipality", "बेलबारी", "बेलबारी बारे", "नगरपालिका", "कहाँ पर्छ"
+        "belbari", "about belbari", "tell me about belbari", "municipality", "belbari municipality", "history of belbari", "where is belbari", "belbari nagarpalika",
+        "बेलबारी", "बेलबारी बारे", "बेलबारीको बारेमा", "नगरपालिका", "बेलबारी नगरपालिका", "कहाँ पर्छ", "कस्तो ठाउँ", "बेलबारी के हो", "बेलवारी"
       ],
       "answer": "Belbari is a municipality in Morang District, Koshi Province, eastern Nepal. Established in 2014 (expanded in 2017), it covers 132.79 sq km along the Mahendra Highway with 11 wards and a population of 81,771 (2021 census).",
       "answer_ne": "बेलबारी कोशी प्रदेशको मोरङ जिल्लामा पर्ने एक प्रमुख नगरपालिका हो। २०७१ सालमा स्थापित भई २०७३ मा विस्तार भएको यो नगरपालिका १३२.७९ वर्ग कि.मि. क्षेत्रफलमा फैलिएको छ। पूर्व-पश्चिम महेन्द्र राजमार्गमा पर्ने बेलबारीमा ११ वटा वडा र २०७८ को जनगणना अनुसार ८१,७७१ जनसंख्या छ।"
@@ -110,7 +111,8 @@
       "id": "belbari_deputy_mayor",
       "priority": 3,
       "tags": [
-        "deputy mayor", "upa mayor", "vice mayor", "nitu thapa", "उपमेयर", "उपप्रमुख", "उप प्रमुख", "नितु थापा"
+        "deputy mayor", "upa mayor", "vice mayor", "upapramukh", "nitu thapa", "who is deputy mayor",
+        "उपमेयर", "उपप्रमुख", "उप प्रमुख", "नितु थापा", "नीतु थापा", "उपमेयर को हो", "उपप्रमुख को हुनुहुन्छ"
       ],
       "answer": "Nitu Thapa (Nitu Thapa Koirala) is the Deputy Mayor (Upa-Mayor) of Belbari Municipality.",
       "answer_ne": "बेलबारी नगरपालिकाको उपप्रमुख (उपमेयर) नितु थापा (नितु थापा कोइराला) हुनुहुन्छ।"
@@ -119,7 +121,8 @@
       "id": "belbari_cao_leadership",
       "priority": 2,
       "tags": [
-        "administrative officer", "cao", "purushottam", "former mayor", "gyanendra subedi", "प्रमुख प्रशासकीय अधिकृत", "प्रशासकीय", "पूर्व मेयर", "ज्ञानेन्द्र सुवेदी"
+        "administrative officer", "cao", "chief administrative", "purushottam", "former mayor", "gyanendra subedi", "leaders of belbari",
+        "प्रमुख प्रशासकीय अधिकृत", "प्रशासकीय अधिकृत", "प्रशासकीय", "पुरुषोत्तम ढकाल", "पूर्व मेयर", "ज्ञानेन्द्र सुवेदी", "पहिलेको मेयर"
       ],
       "answer": "The Mayor of Belbari is Dil Prasad Rai, Deputy Mayor is Nitu Thapa, and Chief Administrative Officer is Purushottam Dhakal. Former Mayor Gyanendra Subedi is a prominent leader from Belbari who also served in the Koshi Province Assembly.",
       "answer_ne": "बेलबारी नगरपालिकाका प्रमुख (मेयर) दिल प्रसाद राई, उपप्रमुख नितु थापा र प्रमुख प्रशासकीय अधिकृत पुरुषोत्तम ढकाल हुनुहुन्छ। पूर्व मेयर ज्ञानेन्द्र सुवेदी बेलबारीका प्रमुख राजनीतिक व्यक्तित्व हुनुहुन्छ।"
@@ -128,8 +131,8 @@
       "id": "belbari_politics_mp",
       "priority": 2,
       "tags": [
-        "constituency", "morang 3", "mp", "parliament", "sunil sharma", "man bahadur limbu", "election", "politics",
-        "निर्वाचन क्षेत्र", "मोरङ ३", "सांसद", "प्रतिनिधिसभा", "प्रदेशसभा", "राजनीति", "सुनील शर्मा", "मान बहादुर लिम्बू"
+        "constituency", "morang 3", "mp", "member of parliament", "parliament", "sunil sharma", "man bahadur limbu", "election", "politics", "mla",
+        "निर्वाचन क्षेत्र", "मोरङ ३", "सांसद", "संसद", "प्रतिनिधिसभा", "प्रदेशसभा", "राजनीति", "सुनील शर्मा", "मान बहादुर लिम्बू", "चुनाव"
       ],
       "answer": "Belbari lies in Morang Constituency No. 3. In the 2022 elections, Dr. Sunil Sharma was elected MP for Morang-3 and Man Bahadur Limbu was elected to the Koshi Provincial Assembly from Morang-3(A).",
       "answer_ne": "बेलबारी मोरङ निर्वाचन क्षेत्र नम्बर ३ अन्तर्गत पर्दछ। २०७९ को निर्वाचनमा मोरङ-३ बाट प्रतिनिधिसभा सदस्यमा डा. सुनील शर्मा र प्रदेशसभा मोरङ-३(क) बाट मान बहादुर लिम्बू निर्वाचित हुनुभएको थियो।"
@@ -138,7 +141,8 @@
       "id": "belbari_population_area",
       "priority": 2,
       "tags": [
-        "population", "area", "census", "households", "how big", "जनसंख्या", "क्षेत्रफल", "घरधुरी", "कति जनसंख्या", "कति ठूलो"
+        "population", "area", "census", "households", "how big", "how many people", "sq km",
+        "जनसंख्या", "क्षेत्रफल", "घरधुरी", "कति जनसंख्या", "कति मान्छे", "कति घर", "कति ठूलो", "जनगणना"
       ],
       "answer": "According to the 2021 Nepal Census, Belbari Municipality has a population of 81,771 (38,297 males and 43,474 females) across 20,459 households, covering an area of 132.79 sq km.",
       "answer_ne": "२०७८ सालको जनगणना अनुसार बेलबारी नगरपालिकाको कुल जनसंख्या ८१,७७१ (३८,२९७ पुरुष र ४३,४७४ महिला) र घरधुरी २०,४५९ रहेको छ। यसको कुल क्षेत्रफल १३२.७९ वर्ग किलोमिटर छ।"
@@ -147,7 +151,8 @@
       "id": "belbari_hospital_health",
       "priority": 2,
       "tags": [
-        "hospital", "health", "clinic", "medical", "doctor", "नगर अस्पताल", "अस्पताल", "स्वास्थ्य", "उपचार", "डाक्टर"
+        "hospital", "health", "health post", "clinic", "medical", "doctor", "treatment", "nagar hospital",
+        "नगर अस्पताल", "अस्पताल", "हस्पिटल", "स्वास्थ्य", "स्वास्थ्य चौकी", "उपचार", "डाक्टर", "मेडिकल", "क्लिनिक"
       ],
       "answer": "Belbari Nagar Hospital (Belbari Municipal Hospital) is the primary government hospital run by Belbari Municipality, alongside local health posts and private clinics.",
       "answer_ne": "बेलबारी नगरपालिकाद्वारा सञ्चालित बेलबारी नगर अस्पताल यहाँको मुख्य सरकारी अस्पताल हो। यसका साथै विभिन्न वडामा स्वास्थ्य चौकी र निजी क्लिनिकहरू पनि छन्।"
@@ -156,7 +161,8 @@
       "id": "belbari_rivers",
       "priority": 2,
       "tags": [
-        "river", "rivers", "lohandra", "water", "खोला", "नदी", "लोहन्द्रा", "बेतना खोला"
+        "river", "rivers", "lohandra", "water", "stream", "khola",
+        "खोला", "नदी", "लोहन्द्रा", "लोहन्द्रा खोला", "बेतना खोला", "पानी"
       ],
       "answer": "The Lohandra River is the main river flowing through the Belbari region of Morang, alongside local streams and the Betana Wetland.",
       "answer_ne": "लोहन्द्रा खोला बेलबारी क्षेत्र भएर बग्ने मुख्य नदी हो। यसका साथै स्थानीय खोलानाला र बेतना सिमसार प्रमुख जलस्रोत हुन्।"
@@ -165,7 +171,8 @@
       "id": "belbari_sports_stadium",
       "priority": 2,
       "tags": [
-        "stadium", "football", "gold cup", "sports", "laxmi khel maidan", "रंगशाला", "खेलकुद", "फुटबल", "गोल्डकप", "लक्ष्मी खेल मैदान"
+        "stadium", "football", "gold cup", "sports", "ground", "laxmi khel maidan", "tournament", "match",
+        "रंगशाला", "खेलकुद", "फुटबल", "गोल्डकप", "गोल्ड कप", "लक्ष्मी खेल मैदान", "खेल मैदान", "मैदान"
       ],
       "answer": "Laxmi Khel Maidan (Laxmimarga Stadium) in Belbari-11 is famous for hosting the annual Belbari Gold Cup football tournament, attracting top clubs from Nepal and India.",
       "answer_ne": "बेलबारी ११ लक्ष्मीमार्गस्थित लक्ष्मी खेल मैदान (रंगशाला) वार्षिक बेलबारी गोल्डकप फुटबल प्रतियोगिताका लागि प्रसिद्ध छ, जहाँ नेपाल र भारतका प्रमुख क्लबहरू सहभागी हुन्छन्।"
@@ -174,8 +181,8 @@
       "id": "morang_district_overview",
       "priority": 2,
       "tags": [
-        "morang", "morang district", "headquarters", "biratnagar", "rural municipality",
-        "मोरङ", "मोरङ जिल्ला", "सदरमुकाम", "कति स्थानीय तह", "गाउँपालिका"
+        "morang", "morang district", "about morang", "headquarters", "district headquarters", "rural municipality",
+        "मोरङ", "मोरङ जिल्ला", "मोरङ बारे", "सदरमुकाम", "कति स्थानीय तह", "गाउँपालिका", "जिल्ला"
       ],
       "answer": "Morang District in Koshi Province has its headquarters in Biratnagar. It covers 1,855 sq km with a population of 1,147,186 (2021 census) and has 17 local levels: 1 Metropolitan City (Biratnagar), 8 Municipalities (including Belbari), and 8 Rural Municipalities.",
       "answer_ne": "मोरङ कोशी प्रदेशको एक प्रमुख जिल्ला हो, जसको सदरमुकाम विराटनगर हो। १,८५५ वर्ग कि.मि. क्षेत्रफल र ११,४७,१८६ जनसंख्या रहेको मोरङमा जम्मा १७ स्थानीय तह छन्: १ महानगरपालिका (विराटनगर), ८ नगरपालिका (बेलबारी सहित) र ८ गाउँपालिका।"
@@ -184,7 +191,8 @@
       "id": "belbari_11",
       "priority": 1,
       "tags": [
-        "belbari 11", "ward 11", "laxmimarga", "dangihat", "बेलबारी ११", "वडा ११", "लक्ष्मीमार्ग", "डाँगीहाट", "हाम्रो वडा"
+        "belbari 11", "ward 11", "laxmimarga", "laxmi marga", "dangihat", "our ward", "this ward",
+        "बेलबारी ११", "वडा ११", "लक्ष्मीमार्ग", "लक्ष्मी मार्ग", "डाँगीहाट", "हाम्रो वडा", "यहाँको वडा"
       ],
       "answer": "Belbari Ward 11 is in Laxmimarga and Dangihat. Ward 11 Chief is Bikram Rai and phone is 9852055523.",
       "answer_ne": "बेलबारी वडा नम्बर ११ लक्ष्मीमार्ग र डाँगीहाट क्षेत्रमा पर्दछ। यहाँका वडा अध्यक्ष विक्रम राई हुनुहुन्छ र वडा कार्यालयको फोन नम्बर ९८५२०५५५२३ हो।"
@@ -192,7 +200,8 @@
     {
       "id": "municipality_contact",
       "tags": [
-        "office", "phone", "contact", "number", "कार्यालय", "फोन", "नम्बर", "सम्पर्क", "नगरपालिका"
+        "office", "municipality office", "phone", "phone number", "contact", "number", "helpline", "email",
+        "कार्यालय", "वडा कार्यालय", "फोन", "फोन नम्बर", "नम्बर", "सम्पर्क", "सम्पर्क नम्बर", "इमेल"
       ],
       "answer": "Belbari Municipality phone is 021-434259, and Ward 11 phone is 9852055523.",
       "answer_ne": "बेलबारी नगरपालिकाको सम्पर्क नम्बर ०२१-४३४२५९ हो र वडा नम्बर ११ कार्यालयको नम्बर ९८५२०५५५२३ हो।"
@@ -200,7 +209,8 @@
     {
       "id": "wards_list",
       "tags": [
-        "wards", "how many wards", "all wards", "कति वडा", "वडा संख्या", "सबै वडा"
+        "wards", "how many wards", "all wards", "ward list", "number of wards",
+        "कति वडा", "कति वटा वडा", "वडा संख्या", "सबै वडा", "वडाहरू", "वडा कति"
       ],
       "answer": "Belbari Municipality has 11 wards, from Ward 1 Belbari market to Ward 11 Laxmimarga.",
       "answer_ne": "बेलबारी नगरपालिकामा जम्मा ११ वटा वडा छन्: वडा १ बेलबारी बजार, २ रमिते, ३ क्याम्पस क्षेत्र, ४ बुधबारे र बेतना, ५ कसेनी, ६ सोमबारे, ७ बाहुनी, ८ र ९ डाँगीहाट, १० भाउन्ने, र वडा ११ लक्ष्मीमार्ग।"
@@ -208,7 +218,8 @@
     {
       "id": "highway",
       "tags": [
-        "highway", "road", "mahendra", "राजमार्ग", "सडक", "महेन्द्र", "बाटो", "यातायात"
+        "highway", "road", "mahendra", "east west highway", "nh01", "bus", "transport",
+        "राजमार्ग", "सडक", "महेन्द्र", "महेन्द्र राजमार्ग", "पूर्व पश्चिम", "बाटो", "यातायात", "बस"
       ],
       "answer": "The Mahendra Highway (East-West Highway) runs directly through Belbari.",
       "answer_ne": "पूर्व-पश्चिम महेन्द्र राजमार्ग बेलबारीको बीचबाटै जान्छ, जसले पश्चिममा विराटचोक र इटहरी तथा पूर्वमा कानेपोखरी र पथरी जोड्छ।"
@@ -216,7 +227,8 @@
     {
       "id": "betana_wetland",
       "tags": [
-        "betana", "simsar", "wetland", "lake", "famous", "visit", "बेतना", "सिमसार", "घुम्ने ठाउँ", "प्रसिद्ध", "पार्क"
+        "betana", "betna", "simsar", "wetland", "lake", "pond", "boating", "birds", "famous", "visit", "tourist",
+        "बेतना", "वेतना", "भेतना", "सिमसार", "बेतना सिमसार", "घुम्ने ठाउँ", "प्रसिद्ध", "पार्क", "डुङ्गा", "ताल", "चरा"
       ],
       "answer": "Betana Wetland (Betana Simsar) is Belbari's famous eco-tourism spot in Ward 4 beside the Mahendra Highway.",
       "answer_ne": "बेतना सिमसार बेलबारीको सबैभन्दा प्रसिद्ध पर्यटकीय स्थल हो। यो वडा नम्बर ४ मा महेन्द्र राजमार्ग छेउमै छ, जहाँ डुङ्गा सयर, हिँड्ने बाटो र चराचुरुङ्गी हेर्न सकिन्छ।"
@@ -224,7 +236,8 @@
     {
       "id": "charkose_jhadi",
       "tags": [
-        "forest", "jungle", "charkose", "jhadi", "चारकोसे", "झाडी", "जंगल", "वन"
+        "forest", "jungle", "charkose", "jhadi", "trees", "wood",
+        "चारकोसे", "झाडी", "चारकोसे झाडी", "जंगल", "वन", "रुख"
       ],
       "answer": "Charkose Jhadi forest borders the northern and eastern parts of Belbari Municipality.",
       "answer_ne": "नेपालको प्रसिद्ध चारकोसे झाडी जंगल बेलबारी नगरपालिकाको उत्तर र पूर्व भागमा फैलिएको छ।"
@@ -232,19 +245,40 @@
     {
       "id": "other_parks",
       "tags": [
-        "srijana park", "bhaunne", "amana", "ramite", "सृजना पार्क", "भाउन्ने", "अमाना", "रमिते"
+        "srijana park", "bhaunne", "amana", "sisouli", "ramite", "picnic", "parks",
+        "सृजना पार्क", "भाउन्ने", "अमाना", "सिसौली", "रमिते", "पिकनिक", "अन्य पार्क"
       ],
       "answer": "Other parks in Belbari include Srijana Park in Ward 10, Amana Sisouli Park, and Ramite tourism area.",
       "answer_ne": "बेलबारीमा वडा १० भाउन्नेको सृजना पार्क, अमाना सिसौली पार्क र रमिते पर्यटकीय क्षेत्र पनि रहेका छन्।"
     },
     {
+      "id": "nishan_pradhan",
+      "priority": 3,
+      "tags": [
+        "nishan pradhan", "nishan", "nissan", "dev nishan", "who is nishan", "what does nishan do", "nishanpradhan",
+        "निशान प्रधान", "निशान", "निसान प्रधान", "निशान प्रधान को हो", "निशान के गर्छन्", "निशान बारे"
+      ],
+      "answer": "Nishan Pradhan, also known as Dev Nishan, is a cross-platform mobile application developer from Belbari-11, Morang, Nepal. He specializes in Flutter, Dart, Clean Architecture, and BLoC, working at Lunar IT Solution. He has built notable apps including Safari Yatri (e-rickshaw ride-sharing), Sangapu, Digital Paana, and published open-source packages on pub.dev. His website is nishanpradhan.com.np.",
+      "answer_ne": "निशान प्रधान (देव निशान) बेलबारी ११, मोरङका एक मोबाइल एप्लिकेसन डेभलपर हुनुहुन्छ। उहाँ Flutter, Dart, Clean Architecture र BLoC मा विशेषज्ञ हुनुहुन्छ र Lunar IT Solution मा कार्यरत हुनुहुन्छ। उहाँले सफारी यात्री (Safari Yatri), साङ्गापु (Sangapu), डिजिटल पाना (Digital Paana) जस्ता एपहरू बनाउनुभएको छ र pub.dev मा ओपन-सोर्स प्याकेजहरू प्रकाशित गर्नुभएको छ। उहाँको वेबसाइट nishanpradhan.com.np हो।"
+    },
+    {
+      "id": "about_chatbot",
+      "priority": 3,
+      "tags": [
+        "tell me about yourself", "about yourself", "about you", "who are you", "introduce yourself", "your name", "what can you do",
+        "तिम्रो बारे", "तिम्रो बारेमा", "तिमी को हौ", "तपाईं को हो", "आफ्नो बारे", "परिचय", "तिम्रो नाम", "के गर्न सक्छौ", "तिमी के हो"
+      ],
+      "answer": "I am the Belbari-11 Voice Assistant, built by students of Mount Everest English Secondary Boarding School in Laxmimarga. I can answer questions in Nepali and English about Belbari Municipality, Belbari Ward 11, Betana Wetland, local schools, teachers, ward chiefs, and Morang mayors.",
+      "answer_ne": "म बेलबारी ११, लक्ष्मीमार्गस्थित माउन्ट एभरेस्ट इङ्लिस सेकेन्डरी बोर्डिङ स्कुलका विद्यार्थीहरूले बनाएको आवाज सहायक हुँ। म तपाईंलाई बेलबारी नगरपालिका, बेलबारी वडा ११, बेतना सिमसार, विद्यालय, शिक्षक, वडा अध्यक्ष र मोरङका मेयरहरूबारे जानकारी दिन सक्छु।"
+    },
+    {
       "id": "chatbot_creators",
       "priority": 3,
       "tags": [
-        "who made you", "who built", "who build", "voice assistant", "creator", "built by", "developer", "student",
+        "who made you", "who built", "who build", "voice assistant", "creator", "built by", "developer", "student", "made by",
         "tez raj", "pandey", "krishang", "aasish", "nikesh", "pratik", "utsav", "ishan",
-        "तिमीलाई कसले बनाको", "कसले बनाको", "कसले बनायो", "बनाउने", "निर्माता", "आवाज सहायक",
-        "तेज राज", "पाण्डे", "कृषाङ", "आशिष", "निकेश", "प्रतीक", "उत्सव", "ईशान", "विद्यार्थी"
+        "तिमीलाई कसले बनाको", "कसले बनाको", "कसले बनायो", "कसले बनाएको", "बनाउने", "निर्माता", "आवाज सहायक",
+        "तेज राज", "पाण्डे", "कृषाङ", "आशिष", "निकेश", "प्रतीक", "उत्सव", "ईशान", "कुन विद्यार्थी"
       ],
       "answer": "I was built by the students studying at Mount Everest English Boarding School: Tez Raj Pandey, Krishang Rai, and Aasish Magar from Class 8; Nikesh Pradhan, Pratik Ghimire, and Utsav Rai from Class 10; and Ishan Baraili from Class 4.",
       "answer_ne": "मलाई यसै विद्यालय माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलमा अध्ययन गर्ने विद्यार्थीहरूले बनाएका हुन्: कक्षा ८ बाट तेज राज पाण्डे, कृषाङ राई र आशिष मगर; कक्षा १० बाट निकेश प्रधान, प्रतीक घिमिरे र उत्सव राई; र कक्षा ४ बाट ईशान बराइली।"
@@ -253,8 +287,8 @@
       "id": "mount_everest_school",
       "priority": 3,
       "tags": [
-        "mount everest", "mt everest", "everest boarding", "everest school", "about mount everest",
-        "माउन्ट एभरेस्ट", "एभरेस्ट स्कुल", "बोर्डिङ स्कुल", "विद्यालय बारे"
+        "mount everest", "mt everest", "mount school", "everest boarding", "everest school", "about mount everest", "our school",
+        "माउन्ट एभरेस्ट", "माउन्ट स्कुल", "माउण्ट", "माउन्ट", "एभरेस्ट स्कुल", "एभरेस्ट बोर्डिङ", "हाम्रो विद्यालय", "हाम्रो स्कुल"
       ],
       "answer": "Mount Everest English Secondary Boarding School is a private school located in Laxmimarga, Belbari 11, Morang, near Laxmimarga Stadium. Established in 2056 BS, its Principal is Jagat Bahadur Basnet and Vice Principal is Nabir Kumar Rai. Dedicated teachers include Rabin Sir (Science and Optional Math), Yubaraj Bhetwal Sir, and our English teacher. This voice assistant was built by its students from Classes 8, 10, and 4.",
       "answer_ne": "माउन्ट एभरेस्ट इङ्लिस सेकेन्डरी बोर्डिङ स्कुल बेलबारी ११ लक्ष्मीमार्गमा, लक्ष्मीमार्ग रंगशाला नजिकै अवस्थित एक निजी विद्यालय हो। वि.सं. २०५६ मा स्थापित यस विद्यालयका प्रधानाध्यापक जगत बहादुर बस्नेत र सहायक प्रधानाध्यापक नबीर कुमार राई हुनुहुन्छ। यहाँ रविन सर (विज्ञान र ऐच्छिक गणित), युवराज भेटवाल सर र अंग्रेजी शिक्षकजस्ता समर्पित शिक्षकहरू हुनुहुन्छ। यो आवाज सहायक यसै विद्यालयका कक्षा ८, १० र ४ का विद्यार्थीहरूले बनाएका हुन्।"
@@ -264,7 +298,7 @@
       "priority": 2,
       "tags": [
         "how many schools in belbari", "total schools", "belbari schools", "community schools", "private schools",
-        "बेलबारीमा कति वटा विद्यालय", "कति वटा स्कुल", "जम्मा विद्यालय", "सामुदायिक विद्यालय", "निजी विद्यालय"
+        "बेलबारीमा कति वटा विद्यालय", "कति वटा स्कुल", "कति स्कुल", "जम्मा विद्यालय", "जम्मा स्कुल", "सामुदायिक विद्यालय", "निजी विद्यालय"
       ],
       "answer": "Belbari Municipality has around 65 to 68 schools in total: 31 to 32 community (public) schools and 34 to 35 institutional (private) schools across its 11 wards.",
       "answer_ne": "बेलबारी नगरपालिकाभर जम्मा करिब ६५ देखि ६८ वटा विद्यालय छन्। जसमा ३१ देखि ३२ वटा सामुदायिक (सरकारी) विद्यालय र ३४ देखि ३५ वटा संस्थागत (निजी/बोर्डिङ) विद्यालय पर्दछन्।"
@@ -273,8 +307,8 @@
       "id": "schools_belbari11",
       "priority": 2,
       "tags": [
-        "school", "schools", "laxmi", "gyanodaya", "campus", "belbari 11 school", "laxmimarga school",
-        "स्कुल", "विद्यालय", "लक्ष्मी माध्यमिक", "ज्ञानोदय", "कलेज", "क्याम्पस", "बेलबारी ११ मा कति"
+        "school", "schools", "laxmi", "gyanodaya", "campus", "belbari 11 school", "laxmimarga school", "college",
+        "स्कुल", "स्कुलहरू", "विद्यालय", "विद्यालयहरू", "लक्ष्मी माध्यमिक", "ज्ञानोदय", "कलेज", "क्याम्पस", "बेलबारी ११ मा कति"
       ],
       "answer": "Major schools in Belbari 11 (Laxmimarga) include Mount Everest English Boarding School (private, est. 2056 BS), Shree Laxmi Secondary School (public, est. 2033 BS), and Morang Gyanodaya Secondary English School. Belbari Multiple Campus is in Ward 3.",
       "answer_ne": "बेलबारी ११ लक्ष्मीमार्गका प्रमुख विद्यालयहरूमा माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुल (निजी, वि.सं. २०५६), श्री लक्ष्मी माध्यमिक विद्यालय (सामुदायिक, वि.सं. २०३३), र मोरङ ज्ञानोदय माध्यमिक अंग्रेजी विद्यालय पर्दछन्। उच्च शिक्षाका लागि वडा ३ मा बेलबारी बहुमुखी क्याम्पस छ।"
@@ -283,7 +317,8 @@
       "id": "teacher_principal",
       "priority": 2,
       "tags": [
-        "principal", "headmaster", "jagat bahadur", "प्रधानाध्यापक", "प्रिन्सिपल", "हेडसर", "जगत बहादुर"
+        "principal", "headmaster", "head sir", "jagat bahadur", "jagat sir",
+        "प्रधानाध्यापक", "प्रिन्सिपल", "हेडसर", "जगत बहादुर", "जगत सर"
       ],
       "answer": "Jagat Bahadur Basnet is the Principal of Mount Everest English Boarding School.",
       "answer_ne": "माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलका प्रधानाध्यापक (प्रिन्सिपल) जगत बहादुर बस्नेत हुनुहुन्छ।"
@@ -292,7 +327,8 @@
       "id": "teacher_vice_principal",
       "priority": 3,
       "tags": [
-        "vice principal", "assistant principal", "nabir kumar", "सहायक प्रधानाध्यापक", "भाइस प्रिन्सिपल", "नबीर कुमार"
+        "vice principal", "assistant principal", "nabir kumar", "nabir sir",
+        "सहायक प्रधानाध्यापक", "भाइस प्रिन्सिपल", "नबीर कुमार", "नबिर सर", "नबीर सर"
       ],
       "answer": "Nabir Kumar Rai is the Vice Principal of Mount Everest English Boarding School.",
       "answer_ne": "माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलका सहायक प्रधानाध्यापक (भाइस प्रिन्सिपल) नबीर कुमार राई हुनुहुन्छ।"
@@ -300,7 +336,8 @@
     {
       "id": "teacher_science_math",
       "tags": [
-        "rabin", "science", "math", "रविन", "रबिन", "विज्ञान", "गणित", "साइन्स", "म्याथ"
+        "rabin", "rabin sir", "science", "science teacher", "math", "optional math",
+        "रविन", "रबिन", "रविन सर", "रबिन सर", "विज्ञान", "गणित", "साइन्स", "म्याथ"
       ],
       "answer": "Rabin Sir teaches Science and Optional Mathematics.",
       "answer_ne": "रविन सरले विज्ञान र ऐच्छिक गणित पढाउनुहुन्छ।"
@@ -308,7 +345,8 @@
     {
       "id": "teacher_yubaraj",
       "tags": [
-        "yubaraj", "bhetwal", "युवराज", "भेटवाल"
+        "yubaraj", "yubaraj sir", "bhetwal", "yuvaraj",
+        "युवराज", "युवराज सर", "भेटवाल", "भेटवाल सर"
       ],
       "answer": "Yubaraj Bhetwal Sir is one of our dedicated teachers.",
       "answer_ne": "युवराज भेटवाल सर हाम्रो विद्यालयका एक समर्पित शिक्षक हुनुहुन्छ।"
@@ -316,7 +354,8 @@
     {
       "id": "teacher_english",
       "tags": [
-        "english", "english teacher", "अंग्रेजी", "इङ्लिस"
+        "english", "english teacher", "grammar",
+        "अंग्रेजी", "अंग्रेजी शिक्षक", "इङ्लिस", "इङ्लिस सर"
       ],
       "answer": "Our English teacher helps us with grammar, reading, and writing.",
       "answer_ne": "हाम्रो अंग्रेजी शिक्षकले हामीलाई व्याकरण, पठन र लेखनमा मद्दत गर्नुहुन्छ।"

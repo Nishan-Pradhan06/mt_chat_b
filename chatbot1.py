@@ -1,5 +1,7 @@
 import datetime
 import difflib
+import hashlib
+import io
 import json
 import os
 import re
@@ -41,9 +43,13 @@ _load_env_file(ENV_FILE)
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "")
 ELEVENLABS_VOICE_ID = os.environ.get("ELEVENLABS_VOICE_ID", "")
 ELEVENLABS_MODEL = "eleven_v3"
+TTS_CACHE_DIR = Path(__file__).with_name(".tts_cache")
 
 TEXT_MODE = False              # Set True to type questions in terminal instead of using mic
-SILENCE_THRESHOLD = 150        # Skip Google API if mic audio RMS is below this
+SILENCE_THRESHOLD = 40         # Skip Google API only if AC mic RMS is below this
+END_SILENCE_SEC = 1.2          # Auto-stop recording this long after user stops speaking
+MIN_SPEECH_SEC = 1.5           # Minimum recording length once speech starts
+MAX_RECORD_SEC = 6.0           # Maximum seconds to record a single question
 OUTPUT_DEVICE_NAME = "TS-012"  # Bluetooth speaker name (or None for Windows default)
 SPEECH_RATE = 0                # English Windows TTS speed (-10 to 10)
 
@@ -195,6 +201,8 @@ class ArduinoLink:
 kb = KnowledgeBase(KNOWLEDGE_FILE)
 arduino = ArduinoLink(ARDUINO_PORT, ARDUINO_BAUD)
 recognizer = sr.Recognizer()
+http_session = requests.Session()  # Reuses HTTPS/TLS connection to ElevenLabs
+_ACTIVE_MIC = None                 # Cached (device_idx, sample_rate)
 
 
 def _find_output_device(name_hint):
@@ -211,8 +219,8 @@ def _find_output_device(name_hint):
 OUTPUT_DEVICE_ID = _find_output_device(OUTPUT_DEVICE_NAME)
 
 
-def _elevenlabs_to_mp3(text, mp3_path):
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}"
+def _elevenlabs_to_bytes(text):
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}/stream"
     headers = {
         "xi-api-key": ELEVENLABS_API_KEY,
         "Content-Type": "application/json",
@@ -224,22 +232,51 @@ def _elevenlabs_to_mp3(text, mp3_path):
         "language_code": "ne",
         "voice_settings": {"stability": 0.5, "similarity_boost": 0.75},
     }
-    resp = requests.post(url, json=payload, headers=headers, timeout=20)
+    resp = http_session.post(
+        url,
+        params={"output_format": "mp3_22050_32"},
+        json=payload,
+        headers=headers,
+        timeout=20,
+    )
     resp.raise_for_status()
-    Path(mp3_path).write_bytes(resp.content)
+    return resp.content
 
 
-def _gtts_to_mp3(text, mp3_path):
-    gTTS(text=text, lang="ne").save(mp3_path)
+def _gtts_to_bytes(text):
+    buf = io.BytesIO()
+    gTTS(text=text, lang="ne").write_to_fp(buf)
+    return buf.getvalue()
 
 
-def _play_mp3(mp3_path):
-    decoded = miniaudio.decode_file(mp3_path, output_format=miniaudio.SampleFormat.SIGNED16)
+def _play_mp3_bytes(mp3_bytes):
+    decoded = miniaudio.decode(mp3_bytes, output_format=miniaudio.SampleFormat.SIGNED16)
     audio = np.frombuffer(decoded.samples, dtype=np.int16)
     if decoded.nchannels > 1:
         audio = audio.reshape(-1, decoded.nchannels)
     sd.play(audio, decoded.sample_rate, device=OUTPUT_DEVICE_ID)
     sd.wait()
+
+
+def _get_cached_mp3(text, use_eleven):
+    TTS_CACHE_DIR.mkdir(exist_ok=True)
+    key_raw = f"{ELEVENLABS_MODEL}:{ELEVENLABS_VOICE_ID if use_eleven else 'gtts'}:{text}"
+    cache_file = TTS_CACHE_DIR / f"{hashlib.sha256(key_raw.encode('utf-8')).hexdigest()[:20]}.mp3"
+    if cache_file.exists():
+        return cache_file.read_bytes()
+
+    if use_eleven:
+        try:
+            mp3_bytes = _elevenlabs_to_bytes(text)
+            cache_file.write_bytes(mp3_bytes)
+            return mp3_bytes
+        except Exception as exc:
+            print(f"ElevenLabs fallback to gTTS ({exc})")
+
+    mp3_bytes = _gtts_to_bytes(text)
+    gtts_key = hashlib.sha256(f"gtts:{text}".encode("utf-8")).hexdigest()[:20]
+    (TTS_CACHE_DIR / f"{gtts_key}.mp3").write_bytes(mp3_bytes)
+    return mp3_bytes
 
 
 def _win_tts_to_wav(text, wav_path):
@@ -274,22 +311,12 @@ def speak(text):
     tmp_path = None
     try:
         if LANGUAGE == "ne":
-            with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
-                tmp_path = tmp.name
             use_eleven = (
                 bool(ELEVENLABS_API_KEY)
                 and bool(ELEVENLABS_VOICE_ID)
                 and ELEVENLABS_VOICE_ID != "PASTE_KAANCHI_VOICE_ID_HERE"
             )
-            if use_eleven:
-                try:
-                    _elevenlabs_to_mp3(text, tmp_path)
-                except Exception as exc:
-                    print(f"ElevenLabs fallback to gTTS ({exc})")
-                    _gtts_to_mp3(text, tmp_path)
-            else:
-                _gtts_to_mp3(text, tmp_path)
-            _play_mp3(tmp_path)
+            _play_mp3_bytes(_get_cached_mp3(text, use_eleven))
         else:
             with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
                 tmp_path = tmp.name
@@ -306,49 +333,111 @@ def speak(text):
         arduino.send("IDLE")
 
 
-def _record_from_any_mic(duration, preferred_fs=16000):
-    """Record from the system default mic, falling back to any working input device."""
+def _ac_rms(samples):
+    """Compute RMS after removing DC offset so mic hum/bias doesn't skew detection."""
+    f = samples.astype(np.float32)
+    f -= np.mean(f)
+    return float(np.sqrt(np.mean(f * f)))
+
+
+def _record_vad(dev_idx, rate, max_sec=MAX_RECORD_SEC):
+    """Record audio chunks and auto-stop shortly after the user finishes speaking."""
+    chunk_sec = 0.1
+    chunk_frames = int(rate * chunk_sec)
+    max_chunks = int(max_sec / chunk_sec)
+    end_silence_chunks = int(END_SILENCE_SEC / chunk_sec)
+    min_speech_chunks = int(MIN_SPEECH_SEC / chunk_sec)
+
+    frames = []
+    speech_started = False
+    speech_chunks = 0
+    silent_chunks = 0
+
+    with sd.InputStream(samplerate=rate, channels=1, dtype="int16", device=dev_idx, blocksize=chunk_frames) as stream:
+        for _ in range(max_chunks):
+            data, _ = stream.read(chunk_frames)
+            frames.append(data.copy())
+            rms = _ac_rms(data)
+
+            if rms >= SILENCE_THRESHOLD:
+                speech_started = True
+                speech_chunks += 1
+                silent_chunks = 0
+            elif speech_started:
+                speech_chunks += 1
+                silent_chunks += 1
+                if speech_chunks >= min_speech_chunks and silent_chunks >= end_silence_chunks:
+                    break
+
+    return np.concatenate(frames, axis=0)
+
+
+def _record_from_any_mic(preferred_fs=16000):
+    """Record from cached/default mic, falling back to any working non-dead input device."""
+    global _ACTIVE_MIC
+
+    if _ACTIVE_MIC is not None:
+        dev_idx, rate = _ACTIVE_MIC
+        try:
+            rec = _record_vad(dev_idx, rate)
+            if int(np.max(np.abs(rec))) > 20:
+                return rec, rate
+            _ACTIVE_MIC = None
+        except Exception:
+            _ACTIVE_MIC = None
+
     devices = sd.query_devices()
-    candidates = [None] + [
-        idx for idx, dev in enumerate(devices)
-        if dev["max_input_channels"] > 0 and "stereo mix" not in dev["name"].lower()
-    ]
+    default_in = sd.default.device[0] if sd.default.device else None
+    candidates = []
+    if default_in is not None and default_in >= 0:
+        candidates.append(default_in)
+    for idx, dev in enumerate(devices):
+        name_l = dev["name"].lower()
+        if dev["max_input_channels"] > 0 and "stereo mix" not in name_l and idx not in candidates:
+            candidates.append(idx)
 
     last_exc = None
+    fallback_rec = None
     for dev_idx in candidates:
-        rates = [preferred_fs]
-        if dev_idx is not None:
-            native_fs = int(devices[dev_idx].get("default_samplerate") or preferred_fs)
-            if native_fs not in rates:
-                rates.append(native_fs)
-        elif 44100 not in rates:
-            rates.append(44100)
+        native_fs = int(devices[dev_idx].get("default_samplerate") or preferred_fs)
+        rates = [native_fs] if native_fs == preferred_fs else [native_fs, preferred_fs]
 
         for rate in rates:
             try:
-                rec = sd.rec(
-                    int(duration * rate),
-                    samplerate=rate,
-                    channels=1,
-                    dtype="int16",
-                    device=dev_idx,
-                )
-                sd.wait()
-                return rec, rate
+                rec = _record_vad(dev_idx, rate)
+                if int(np.max(np.abs(rec))) > 20:
+                    _ACTIVE_MIC = (dev_idx, rate)
+                    print(f"[Mic: {devices[dev_idx]['name']} @ {rate}Hz]")
+                    return rec, rate
+                if fallback_rec is None:
+                    fallback_rec = (rec, rate)
             except Exception as exc:
                 last_exc = exc
 
+    if fallback_rec is not None:
+        return fallback_rec
     raise RuntimeError(last_exc or "No working microphone found.")
 
 
-def listen(duration=4, fs=16000):
+def _normalize_audio(recording):
+    """Remove DC offset and boost quiet microphone recordings for clear Google STT."""
+    f = recording.astype(np.float32)
+    f -= np.mean(f)
+    peak = float(np.max(np.abs(f)))
+    if 20.0 < peak < 18000.0:
+        gain = min(24000.0 / peak, 15.0)
+        f *= gain
+    return np.clip(f, -32768, 32767).astype(np.int16)
+
+
+def listen(fs=16000):
     if TEXT_MODE:
         return input("\nYou (type): ").strip().lower()
 
     print("\nListening... (Speak now)" if LANGUAGE == "en" else "\nसुन्दैछु... (बोल्नुहोस्)")
     arduino.send("LISTEN")
     try:
-        recording, active_fs = _record_from_any_mic(duration, fs)
+        recording, active_fs = _record_from_any_mic(fs)
     except Exception as exc:
         arduino.send("IDLE")
         print(f"Microphone error: {exc}")
@@ -356,10 +445,10 @@ def listen(duration=4, fs=16000):
 
     arduino.send("IDLE")
 
-    rms = float(np.sqrt(np.mean(recording.astype(np.float32) ** 2)))
-    if rms < SILENCE_THRESHOLD:
+    if _ac_rms(recording) < SILENCE_THRESHOLD:
         return ""
 
+    recording = _normalize_audio(recording)
     audio_data = sr.AudioData(recording.tobytes(), active_fs, 2)
     stt_lang = "ne-NP" if LANGUAGE == "ne" else "en-US"
     try:
@@ -379,7 +468,7 @@ def listen(duration=4, fs=16000):
 def get_reply(query):
     query_norm = query.translate(NEPALI_DIGITS)
 
-    if any(word in query_norm for word in ("stop", "bye", "exit", "shutdown", "बन्द", "बाइ", "रोक")):
+    if any(word in query_norm for word in ("stop", "bye", "goodbye", "exit", "shutdown", "बन्द", "बाइ", "बाइ बाइ", "अलविदा", "रोक")):
         return "EXIT"
 
     if "reload" in query_norm or ("फाइल" in query_norm and "रिफ्रेस" in query_norm):
@@ -434,8 +523,8 @@ def get_reply(query):
         return "Namaste! I am ready to help you with Belbari and Belbari 11. What would you like to know?"
 
     if LANGUAGE == "ne":
-        return "माफ गर्नुहोस्, यो विषयमा मेरो जानकारीमा डाटा भेटिएन। कृपया बेलबारी, बेतना, विद्यालय, वा मेयरबारे सोध्नुहोस्।"
-    return "Sorry, I do not have data on that topic yet. Please ask about Belbari, Betana, schools, or local leaders."
+        return "माफ गर्नुहोस्, मलाई यस विषयमा जानकारी छैन। कृपया बेलबारी, बेतना सिमसार, विद्यालय, वा मेयरबारे सोध्नुहोस्।"
+    return "Sorry, I do not have information about that yet. Please ask me about Belbari, Betana, schools, or local leaders."
 
 
 # ==========================================================
@@ -444,9 +533,11 @@ def get_reply(query):
 if __name__ == "__main__":
     try:
         welcome_msg = (
-            "नमस्ते! म बेलबारी ११ को आवाज सहायक हुँ। बेलबारी, बेतना सिमसार, विद्यालय, वा मेयरबारे जे पनि सोध्नुहोस्।"
+            "नमस्ते! स्वागत छ। म बेलबारी ११, माउन्ट एभरेस्ट इङ्लिस बोर्डिङ स्कुलको आवाज सहायक हुँ। "
+            "तपाईं मलाई बेलबारी, बेतना सिमसार, विद्यालय, मेयर वा वडा अध्यक्षबारे जे पनि सोध्न सक्नुहुन्छ।"
             if LANGUAGE == "ne"
-            else "Namaste! I am your Belbari 11 voice assistant. Ask me anything about Belbari, Betana, schools, or local leaders."
+            else "Namaste and welcome! I am the Belbari 11 voice assistant from Mount Everest English Boarding School. "
+                 "Ask me anything about Belbari, Betana, schools, or local leaders."
         )
         speak(welcome_msg)
         while True:
@@ -455,14 +546,18 @@ if __name__ == "__main__":
                 continue
             if command == "__UNCLEAR__":
                 speak(
-                    "माफ गर्नुहोस्, मैले तपाईंको आवाज स्पष्ट सुनिनँ। कृपया फेरि बोल्नुहोस्।"
+                    "माफ गर्नुहोस्, तपाईंको आवाज स्पष्ट सुनिएन। कृपया अलि नजिकबाट फेरि बोल्नुहोस्।"
                     if LANGUAGE == "ne"
                     else "Sorry, I could not hear you clearly. Please speak again."
                 )
                 continue
             reply = get_reply(command)
             if reply == "EXIT":
-                speak("धन्यवाद, बाइ!" if LANGUAGE == "ne" else "Goodbye!")
+                speak(
+                    "हस, धन्यवाद! फेरि भेटौला, नमस्ते र बाइ!"
+                    if LANGUAGE == "ne"
+                    else "Thank you for chatting! Goodbye and have a great day!"
+                )
                 break
             speak(reply)
     except KeyboardInterrupt:

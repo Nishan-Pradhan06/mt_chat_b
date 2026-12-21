@@ -106,6 +106,10 @@
   * **Class 8:** Tez Raj Pandey (तेज राज पाण्डे), Krishang Rai (कृषाङ राई), Aasish Magar (आशिष मगर)
   * **Class 10:** Nikesh Pradhan (निकेश प्रधान), Pratik Ghimire (प्रतीक घिमिरे), Utsav Rai (उत्सव राई)
   * **Class 4:** Ishan Baraili (ईशान बराइली)
+* **Local Tech / Developer Profile — Nishan Pradhan (निशान प्रधान / Dev Nishan):**
+  * Cross-platform Mobile App Developer (Flutter, Dart, Clean Architecture, BLoC) from Belbari-11, Morang, working at Lunar IT Solution Pvt. Ltd.
+  * **Notable Apps & Work:** Safari Yatri, Sangapu, Digital Paana, and `pub.dev` open-source packages.
+  * **Website:** `nishanpradhan.com.np` | **GitHub:** `github.com/Nishan-Pradhan06`
 * **Teachers:**
   * **Principal:** Leads the school and guides all students and teachers. 
   * **Rabin Sir:** Science & Optional Mathematics.
