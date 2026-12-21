@@ -306,6 +306,41 @@ def speak(text):
         arduino.send("IDLE")
 
 
+def _record_from_any_mic(duration, preferred_fs=16000):
+    """Record from the system default mic, falling back to any working input device."""
+    devices = sd.query_devices()
+    candidates = [None] + [
+        idx for idx, dev in enumerate(devices)
+        if dev["max_input_channels"] > 0 and "stereo mix" not in dev["name"].lower()
+    ]
+
+    last_exc = None
+    for dev_idx in candidates:
+        rates = [preferred_fs]
+        if dev_idx is not None:
+            native_fs = int(devices[dev_idx].get("default_samplerate") or preferred_fs)
+            if native_fs not in rates:
+                rates.append(native_fs)
+        elif 44100 not in rates:
+            rates.append(44100)
+
+        for rate in rates:
+            try:
+                rec = sd.rec(
+                    int(duration * rate),
+                    samplerate=rate,
+                    channels=1,
+                    dtype="int16",
+                    device=dev_idx,
+                )
+                sd.wait()
+                return rec, rate
+            except Exception as exc:
+                last_exc = exc
+
+    raise RuntimeError(last_exc or "No working microphone found.")
+
+
 def listen(duration=4, fs=16000):
     if TEXT_MODE:
         return input("\nYou (type): ").strip().lower()
@@ -313,8 +348,7 @@ def listen(duration=4, fs=16000):
     print("\nListening... (Speak now)" if LANGUAGE == "en" else "\nसुन्दैछु... (बोल्नुहोस्)")
     arduino.send("LISTEN")
     try:
-        recording = sd.rec(int(duration * fs), samplerate=fs, channels=1, dtype="int16")
-        sd.wait()
+        recording, active_fs = _record_from_any_mic(duration, fs)
     except Exception as exc:
         arduino.send("IDLE")
         print(f"Microphone error: {exc}")
@@ -326,7 +360,7 @@ def listen(duration=4, fs=16000):
     if rms < SILENCE_THRESHOLD:
         return ""
 
-    audio_data = sr.AudioData(recording.tobytes(), fs, 2)
+    audio_data = sr.AudioData(recording.tobytes(), active_fs, 2)
     stt_lang = "ne-NP" if LANGUAGE == "ne" else "en-US"
     try:
         text = recognizer.recognize_google(audio_data, language=stt_lang)
